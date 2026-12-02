@@ -133,7 +133,7 @@ textarea{min-height:90px;resize:vertical}
 .ph-b[hidden]{display:none}
 .goal{font-size:.93rem}
 .items{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
-.it{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:8px 6px;border-radius:8px}
+.it{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:8px 6px;border-radius:8px}
 .it:hover{background:var(--accent-soft)}
 .it input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
 .it label{cursor:pointer;font-size:.93rem}
@@ -190,6 +190,57 @@ textarea{min-height:90px;resize:vertical}
 .feature{border:2px solid var(--ink)}
 .src-list{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;padding-left:18px;margin:0}
 footer{padding:20px 0 40px;font-size:.8rem;color:var(--muted)}
+
+/* notas por ítem */
+.nb{appearance:none;border:1px solid transparent;background:none;color:var(--muted);font:500 .68rem var(--f-mono);padding:3px 6px;border-radius:5px;cursor:pointer;align-self:start;margin-top:1px}
+.nb:hover{border-color:var(--line)}
+.nb.has{color:var(--accent);border-color:currentColor}
+.nb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.it .nt{grid-column:2/-1}
+.it .nt textarea{min-height:64px;font-size:.88rem}
+input[type=number],input[type=date],input[type=text],input[type=url]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+.btn.sm{padding:6px 10px;font-size:.82rem}
+
+/* bitácora y plan semanal */
+.logf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+.logf label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.logf .wide{grid-column:1/-1}
+.loglist{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;font-size:.88rem}
+.loglist li{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.loglist li:first-child{border-top:0}
+.loglist .m{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.loglist .x{overflow-wrap:anywhere}
+.wk{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk .d{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);padding-top:2px;line-height:1.4}
+.wk.now .d{color:var(--accent);font-weight:500}
+.wk ul{margin:4px 0 0;padding-left:16px;font-size:.88rem}
+.wk li.ok{color:var(--muted);text-decoration:line-through}
+
+/* práctica */
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa .qq{font-weight:600;font-size:.96rem}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fc{display:flex;flex-direction:column;gap:10px}
+.fc .term{font-family:var(--f-display);font-size:1.5rem;font-weight:800;line-height:1.15}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:0;font-size:.9rem}
+.kv dt{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+.kv .fx{font-family:var(--f-mono);font-size:.84rem;overflow-wrap:anywhere}
+
+/* portafolio */
+.port{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.port label{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);margin-bottom:4px}
+.port .plink{grid-column:1/-1;font-size:.84rem}
+.port .plink:empty{display:none}
+.stagebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}
+.stagebar div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.stagebar b{display:block;font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stagebar span{font-size:.72rem;color:var(--muted)}
+.stagebar .last{border-color:var(--good)}
+.stagebar .last b{color:var(--good)}
+.prow{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
 @media (max-width:420px){
   .sum b{font-size:1.2rem}
   .bar{grid-template-columns:minmax(96px,42%) 1fr 36px}
@@ -208,15 +259,29 @@ footer{padding:20px 0 40px;font-size:.8rem;color:var(--muted)}
 var HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Ruta de Datos e IA</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">\n';
 
 /* ---------- estado ---------- */
+function isObj(x){ return !!x && typeof x==='object' && !Array.isArray(x); }
+function normState(s){
+  if(!isObj(s)) s={};
+  if(!isObj(s.done)) s.done={};
+  if(typeof s.hours!=='number'||!(s.hours>=4&&s.hours<=16)) s.hours=8;
+  if(!/^\d{4}-\d{2}$/.test(s.start||'')) s.start='2026-12';
+  if(typeof s.ts!=='number') s.ts=0;
+  if(!Array.isArray(s.log)) s.log=[];
+  s.log=s.log.filter(function(e){ return isObj(e)&&/^\d{4}-\d{2}-\d{2}$/.test(e.d||'')&&typeof e.h==='number'; });
+  s.log.forEach(function(e,i){ if(typeof e.t!=='number') e.t=i+1; });
+  ['notes','port','iv','fc'].forEach(function(k){ if(!isObj(s[k])) s[k]={}; });
+  return s;
+}
 var state;
-try{ state=JSON.parse(document.getElementById('state').textContent); }catch(e){ state={done:{},hours:8,start:"2026-12",ts:0}; }
-if(!state.done) state.done={};
+try{ state=JSON.parse(document.getElementById('state').textContent); }catch(e){ state=null; }
+state=normState(state);
 try{
   var loc=JSON.parse(localStorage.getItem('rutaDatosIA')||'null');
-  if(loc && loc.ts && loc.ts>(state.ts||0)) state=loc;
+  if(loc && loc.ts && loc.ts>(state.ts||0)) state=normState(loc);
 }catch(e){}
 var hot=(window.claude&&window.claude.hot)||null;
-var ui={tab:null,open:{},resF:'todos',caseF:'todos',chal:null,showHints:0,showSol:false,fb:''};
+var ui={tab:null,open:{},resF:'todos',caseF:'todos',chal:null,showHints:0,showSol:false,fb:'',
+  noteOpen:{},ivF:'todas',ivOpen:{},fcCur:null,fcShow:false,showExp:false,impArm:false,bkMsg:'',bkCls:'',logMsg:''};
 var artifactNS=null, sampleNS=null, saveTimer=null, saveMsg='', saveCls='';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -362,16 +427,16 @@ var RES=[
 
 /* ---------- datos: casos ---------- */
 var CASES=[
- ['Sector público','¿Dónde se concentra la contratación pública y qué contratos parecen atípicos?','SECOP en datos.gov.co (Colombia Compra Eficiente)','SQL, análisis exploratorio, detección de anomalías','F1','Tablero de entidades y modalidades con lista priorizada de contratos a revisar'],
- ['Movilidad','¿En qué zonas y horas ocurren más siniestros viales en Bogotá?','Datos Abiertos Bogotá (siniestralidad)','Series de tiempo, análisis espacial, pipeline automatizado','F1 · F3','Mapa de riesgo que se actualiza solo y una recomendación operativa'],
- ['Comercio','¿Cuánto inventario pedir para no quedarse sin producto ni sobrar?','Datasets de ventas de Kaggle o datos de un negocio local','Pronóstico de demanda, costo de faltantes contra sobrantes','F2','Pronóstico semanal con intervalo y regla de pedido'],
- ['Finanzas','¿Qué clientes están por irse y a cuáles vale la pena retener?','Dataset público de churn bancario (Kaggle)','Clasificación, umbral por matriz de costos, SHAP','F2','Lista priorizada de retención con retorno esperado en pesos'],
- ['Finanzas','¿A quién prestarle, y cómo explicarle a quien se le niega?','Home Credit Default Risk (Kaggle)','Gradient boosting, interpretabilidad, equidad','F2','Modelo con explicación por cliente y revisión de sesgos'],
- ['Educación','¿Qué estudiantes tienen riesgo de desertar y qué factor se puede intervenir?','Datos de educación en datos.gov.co','Clasificación más inferencia causal básica','F2','Alerta temprana con factores accionables, no solo un puntaje'],
- ['Producto','¿El rediseño de la página realmente subió las conversiones?','Datasets públicos de pruebas A/B (Kaggle)','Diseño de experimento, potencia, prueba de hipótesis','F1','Decisión go / no-go con su nivel de confianza'],
- ['Salud','¿Cuándo se satura un servicio de urgencias y cuánta gente se necesita?','Datos abiertos de salud en datos.gov.co','Series de tiempo, teoría de colas básica','F1 · F2','Pronóstico de demanda por franja horaria'],
- ['Servicio al cliente','¿Se pueden clasificar y responder las PQRS sin perder calidad?','Textos públicos o de una organización (anonimizados)','RAG, clasificación con LLM, evaluación sistemática','F4','Asistente con tablero de precisión, alucinaciones y costo'],
- ['Datos internos','¿Puede un gerente preguntar a sus datos en español y recibir una respuesta correcta?','Base de datos de ejemplo o de un negocio aliado','Agente texto→SQL, evaluación con preguntas de referencia','F4','Demo desplegada y su informe de exactitud']
+ ['Sector público','¿Dónde se concentra la contratación pública y qué contratos parecen atípicos?','SECOP en datos.gov.co (Colombia Compra Eficiente)','SQL, análisis exploratorio, detección de anomalías','F1','Tablero de entidades y modalidades con lista priorizada de contratos a revisar','c01'],
+ ['Movilidad','¿En qué zonas y horas ocurren más siniestros viales en Bogotá?','Datos Abiertos Bogotá (siniestralidad)','Series de tiempo, análisis espacial, pipeline automatizado','F1 · F3','Mapa de riesgo que se actualiza solo y una recomendación operativa','c02'],
+ ['Comercio','¿Cuánto inventario pedir para no quedarse sin producto ni sobrar?','Datasets de ventas de Kaggle o datos de un negocio local','Pronóstico de demanda, costo de faltantes contra sobrantes','F2','Pronóstico semanal con intervalo y regla de pedido','c03'],
+ ['Finanzas','¿Qué clientes están por irse y a cuáles vale la pena retener?','Dataset público de churn bancario (Kaggle)','Clasificación, umbral por matriz de costos, SHAP','F2','Lista priorizada de retención con retorno esperado en pesos','c04'],
+ ['Finanzas','¿A quién prestarle, y cómo explicarle a quien se le niega?','Home Credit Default Risk (Kaggle)','Gradient boosting, interpretabilidad, equidad','F2','Modelo con explicación por cliente y revisión de sesgos','c05'],
+ ['Educación','¿Qué estudiantes tienen riesgo de desertar y qué factor se puede intervenir?','Datos de educación en datos.gov.co','Clasificación más inferencia causal básica','F2','Alerta temprana con factores accionables, no solo un puntaje','c06'],
+ ['Producto','¿El rediseño de la página realmente subió las conversiones?','Datasets públicos de pruebas A/B (Kaggle)','Diseño de experimento, potencia, prueba de hipótesis','F1','Decisión go / no-go con su nivel de confianza','c07'],
+ ['Salud','¿Cuándo se satura un servicio de urgencias y cuánta gente se necesita?','Datos abiertos de salud en datos.gov.co','Series de tiempo, teoría de colas básica','F1 · F2','Pronóstico de demanda por franja horaria','c08'],
+ ['Servicio al cliente','¿Se pueden clasificar y responder las PQRS sin perder calidad?','Textos públicos o de una organización (anonimizados)','RAG, clasificación con LLM, evaluación sistemática','F4','Asistente con tablero de precisión, alucinaciones y costo','c09'],
+ ['Datos internos','¿Puede un gerente preguntar a sus datos en español y recibir una respuesta correcta?','Base de datos de ejemplo o de un negocio aliado','Agente texto→SQL, evaluación con preguntas de referencia','F4','Demo desplegada y su informe de exactitud','c10']
 ];
 
 /* ---------- datos: retos de respaldo ---------- */
@@ -384,7 +449,111 @@ var BANK=[
  {cat:'Algoritmos',titulo:'Dos que suman',enunciado:'Dada una lista de n enteros y un objetivo k, decide si existen dos elementos distintos que sumen k. La solución obvia compara todos los pares, O(n²). Diseña una en O(n).',pistas:['Al recorrer, ¿qué número necesitarías haber visto antes?','Una estructura con búsqueda en tiempo constante ayuda.','Guarda en un conjunto los números vistos y busca k − x.'],solucion:'Recorre la lista; para cada x, si k − x está en el conjunto "vistos", responde sí; si no, agrega x. Una pasada, O(n) en tiempo y memoria.',conexion:'Cambiar memoria por tiempo con un diccionario es lo que hace un join por hash en una base de datos.'},
  {cat:'Datos sospechosos',titulo:'La edad 999',enunciado:'Una columna de edades tiene media 34, mediana 29 y un máximo de 999. ¿Qué está pasando y qué harías antes de entrenar cualquier modelo?',pistas:['¿Qué significa que la media sea mayor que la mediana?','999 no es una edad.','¿Hay otros valores centinela (0, -1)?'],solucion:'Hay valores centinela (999 = "sin dato") que inflan la media y sesgan a la derecha. Hay que contarlos, convertirlos en faltantes, revisar si "faltar" tiene patrón (puede ser informativo) y decidir imputación o una variable indicadora. Luego recalcular las estadísticas.',conexion:'Revisar los datos antes de modelar evita la mayoría de los errores graves en producción.'}
 ];
-var CATS=['Lógica','Probabilidad','Estimación Fermi','SQL','Algoritmos','Caso de negocio','Datos sospechosos'];
+BANK=BANK.concat([
+ {cat:'Lógica',titulo:'Los tres interruptores',enunciado:'Afuera de un cuarto cerrado hay tres interruptores; cada uno controla uno de los tres bombillos de adentro. Puedes mover los interruptores cuanto quieras, pero solo puedes entrar al cuarto una vez. ¿Cómo sabes qué interruptor controla cada bombillo?',pistas:['Un bombillo tiene más estados observables que encendido o apagado.','Piensa en el calor.','Deja uno encendido un buen rato y luego apágalo.'],solucion:'Enciende el 1 durante 10 minutos, apágalo, enciende el 2 y entra. El bombillo encendido es del 2; el apagado y caliente, del 1; el apagado y frío, del 3.',conexion:'Agregar una variable que separa casos que parecían idénticos es justo lo que hace una buena feature.'},
+ {cat:'Lógica',titulo:'Caballeros y mentirosos',enunciado:'En una isla, los caballeros siempre dicen la verdad y los mentirosos siempre mienten. A dice: "Al menos uno de nosotros dos es mentiroso". ¿Qué son A y B?',pistas:['Supón que A es mentiroso.','Si A miente, su frase es falsa: ¿qué significaría eso?','Esa suposición lleva a una contradicción.'],solucion:'Si A fuera mentiroso, su frase sería falsa, así que ninguno sería mentiroso, lo que contradice que A lo es. Entonces A es caballero, su frase es verdadera y B es mentiroso.',conexion:'Razonar por contradicción es la lógica de una prueba de hipótesis: supones H0 y miras si los datos la vuelven insostenible.'},
+ {cat:'Probabilidad',titulo:'Cumpleaños en el equipo',enunciado:'En un equipo de 23 personas, ¿qué probabilidad hay de que al menos dos cumplan años el mismo día? Ignora el 29 de febrero y supón cumpleaños uniformes.',pistas:['Calcula la probabilidad del complemento: que todos sean distintos.','La primera persona tiene 365 opciones libres, la segunda 364…','Multiplica 365/365 · 364/365 · … · 343/365.'],solucion:'P(todos distintos) = 365·364·…·343 / 365²³ ≈ 0,493. Así que P(al menos una coincidencia) ≈ 0,507, poco más de la mitad.',conexion:'Es el mismo cálculo que dice cuándo aparecen colisiones en ids o hashes, y por qué los duplicados aparecen antes de lo que uno cree.'},
+ {cat:'Probabilidad',titulo:'Esperando el bus',enunciado:'Un bus pasa cada 10 minutos exactos y llegas a la parada en un momento al azar: ¿cuánto esperas en promedio? Ahora los buses pasan en promedio cada 10 minutos, pero al azar (proceso de Poisson): ¿cuánto esperas?',pistas:['En el primer caso, tu espera es uniforme entre 0 y 10.','En el segundo, ¿en qué intervalos es más probable que caigas: cortos o largos?','Los tiempos exponenciales no tienen memoria.'],solucion:'Con horario fijo, 5 minutos. Con llegadas de Poisson, 10 minutos: por falta de memoria, la espera sigue siendo exponencial de media 10. Además, caes con más probabilidad en los intervalos largos (paradoja de la inspección).',conexion:'Es sesgo de muestreo por tamaño: encuestar clientes dentro de la tienda sobrerrepresenta a los que se quedan más tiempo.'},
+ {cat:'Estimación Fermi',titulo:'Llantas en Colombia',enunciado:'Estima cuántas llantas de carro se venden al año en Colombia. Escribe cada supuesto con su número.',pistas:['Empieza por cuántos carros hay.','¿Cada cuánto se cambian las llantas?','Separa carros particulares de flotas (taxis, carga), que gastan más.'],solucion:'Una cadena razonable: unos 52 millones de habitantes y un carro por cada 8 a 10 personas dan entre 5 y 6 millones de carros. Con 4 llantas cambiadas cada 3 o 4 años, sale aproximadamente una llanta por carro al año: entre 5 y 7 millones. Entre 3 y 10 millones con supuestos claros es buena respuesta.',conexion:'Dimensionar un mercado así es la primera pregunta de muchas entrevistas de producto y de negocio.'},
+ {cat:'Estimación Fermi',titulo:'¿Cabe en un portátil?',enunciado:'Un sistema de transporte guarda un registro por cada validación de tarjeta: id de tarjeta, estación, fecha y hora, tarifa. Con unos 3 millones de validaciones diarias, ¿cuánto ocupa un año de datos? ¿Lo analizarías en tu portátil?',pistas:['Estima los bytes de cada campo.','Multiplica por validaciones por día y por días del año.','¿Qué cambia con un formato columnar comprimido como Parquet?'],solucion:'Unos 40 a 60 bytes por registro en bruto. 3 millones × 50 B ≈ 150 MB al día, ≈ 55 GB al año en CSV. En Parquet suele comprimir entre 5 y 10 veces: entre 5 y 10 GB. Cabe en un disco de portátil; para analizarlo conviene DuckDB o leer por columnas, no cargarlo entero en pandas.',conexion:'Estimar el tamaño antes de elegir herramienta evita montar un clúster de Spark para algo que DuckDB resuelve en segundos.'},
+ {cat:'SQL',titulo:'El segundo salario más alto',enunciado:'Tabla empleados(id, depto, salario). Devuelve, para cada departamento, el segundo salario más alto distinto. Si un departamento no tiene segundo salario distinto, no debe aparecer.',pistas:['Necesitas un ranking por departamento.','¿Qué pasa con los empates si usas ROW_NUMBER?','DENSE_RANK no salta posiciones con empates.'],solucion:'WITH r AS (\n  SELECT depto, salario,\n    DENSE_RANK() OVER (PARTITION BY depto ORDER BY salario DESC) AS pos\n  FROM empleados)\nSELECT DISTINCT depto, salario\nFROM r\nWHERE pos = 2;',conexion:'Elegir entre ROW_NUMBER, RANK y DENSE_RANK según cómo deben tratarse los empates es una pregunta clásica de entrevista.'},
+ {cat:'SQL',titulo:'Tres días seguidos',enunciado:'Tabla logins(usuario_id, fecha) con posibles varios registros por día. Lista los usuarios que entraron al menos 3 días consecutivos. (Supón PostgreSQL, donde fecha − entero da una fecha.)',pistas:['Primero deja un registro por usuario y día.','Si restas a cada fecha su número de fila, ¿qué pasa en una racha?','Los días consecutivos comparten el mismo valor de fecha − número de fila.'],solucion:'WITH d AS (\n  SELECT DISTINCT usuario_id, fecha FROM logins),\ng AS (\n  SELECT usuario_id,\n    fecha - CAST(ROW_NUMBER() OVER (PARTITION BY usuario_id ORDER BY fecha) AS INT) AS grupo\n  FROM d)\nSELECT DISTINCT usuario_id\nFROM g\nGROUP BY usuario_id, grupo\nHAVING COUNT(*) >= 3;',conexion:'El truco de "huecos e islas" sirve para rachas, sesiones de uso y periodos continuos de servicio.'},
+ {cat:'Algoritmos',titulo:'Paréntesis balanceados',enunciado:'Dada una cadena con los caracteres ( ) [ ] { }, decide si está balanceada, por ejemplo "{[()]}" sí y "([)]" no. Hazlo en O(n).',pistas:['El último que abre debe ser el primero que cierra.','¿Qué estructura de datos funciona así?','Usa una pila.'],solucion:'Recorre la cadena: si abre, apílalo; si cierra, la pila no debe estar vacía y la cima debe ser su pareja (desapila). Al final, la pila debe quedar vacía. O(n) en tiempo y memoria.',conexion:'Las pilas validan estructuras anidadas: JSON, expresiones, llamadas de funciones.'},
+ {cat:'Algoritmos',titulo:'La mejor semana',enunciado:'Tienes las ventas diarias de un año en una lista. Encuentra los 7 días consecutivos con mayor suma. La solución que suma cada ventana desde cero es O(n·k): hazla en O(n).',pistas:['Dos ventanas vecinas comparten 6 días.','Al mover la ventana, ¿qué entra y qué sale?','Suma la primera ventana y luego actualiza sumando el nuevo y restando el que sale.'],solucion:'Ventana deslizante: s = suma de los primeros 7; para i desde 7, s += v[i] − v[i−7] y guarda el máximo y su posición. Una pasada, O(n) en tiempo y O(1) en memoria extra.',conexion:'Es como se calculan medias móviles y métricas de los últimos 7 días en un dashboard.'},
+ {cat:'Caso de negocio',titulo:'El descuento a los que se iban',enunciado:'Una empresa dio 20 % de descuento a los clientes que un modelo marcó con riesgo de abandono. Al mes, esos clientes compraron más que los no marcados. El gerente dice que la campaña funcionó. ¿Qué le respondes?',pistas:['¿Los dos grupos eran comparables antes de la campaña?','¿Qué habría pasado con los marcados sin descuento?','¿Cuánto costó el descuento a clientes que se habrían quedado igual?'],solucion:'La comparación no sirve: los grupos son distintos por construcción. Hacía falta un grupo de control entre los marcados (sin descuento, al azar). Con eso se mide el efecto incremental, y hay que restar el costo del descuento dado a quienes no se iban a ir. Lo ideal es apuntar a los "persuadibles" (modelos de uplift).',conexion:'Predecir quién se va no es lo mismo que saber a quién le cambia la decisión una intervención.'},
+ {cat:'Caso de negocio',titulo:'El dashboard que nadie abre',enunciado:'Hace dos meses entregaste un dashboard de ventas y casi nadie lo abre. ¿Qué preguntas harías y qué cambiarías?',pistas:['¿Qué decisión debía apoyar y quién la toma?','¿Cuándo se toma esa decisión y dónde está la persona en ese momento?','¿Confían en los números?'],solucion:'Pregunta qué decisión concreta se esperaba, quién la toma y con qué frecuencia; si las métricas responden esa pregunta o son solo "lo que había"; si los datos llegan a tiempo y cuadran con otras fuentes. A menudo sirve más una alerta o un resumen semanal de tres líneas que un tablero con 20 gráficos.',conexion:'El valor de un análisis está en la decisión que cambia, no en la herramienta.'},
+ {cat:'Datos sospechosos',titulo:'Todos nacieron el 1 de enero',enunciado:'En la tabla de clientes, el 8 % tiene fecha de nacimiento 1900-01-01 o un 1 de enero de cualquier año. ¿Qué está pasando y qué haces?',pistas:['¿Cómo se capturan esas fechas?','¿Qué pasa si el formulario tiene un valor por defecto?','¿Qué efecto tiene en una variable de edad?'],solucion:'Son valores por defecto o fechas incompletas (solo el año). Hay que marcarlas como faltantes (o como "solo año"), revisar el origen con quien mantiene el sistema y ver si el faltante tiene patrón (canal, sucursal). Si no, la edad queda sesgada y un modelo puede aprender el artefacto.',conexion:'Los valores por defecto de los formularios son una de las fuentes más comunes de datos falsos en empresas.'},
+ {cat:'Datos sospechosos',titulo:'99 % de exactitud',enunciado:'Un compañero reporta 99 % de exactitud prediciendo si un cliente pagará su préstamo. La variable más importante del modelo es "dias_en_mora_actual". ¿Qué le dices?',pistas:['¿Cuándo se conoce el valor de esa variable?','¿Estaría disponible en el momento de aprobar el préstamo?','Además, ¿cuál es la tasa base de impago?'],solucion:'Hay fuga de datos (data leakage): la mora actual es casi la definición del impago y no existe al momento de decidir. Hay que usar solo información disponible al aprobar, separar entrenamiento y prueba por tiempo y mirar métricas adecuadas al desbalance (precisión, recall, PR-AUC), no exactitud.',conexion:'Métricas "demasiado buenas" casi siempre esconden una fuga; desconfiar es parte del trabajo.'},
+ {cat:'Estadística',titulo:'Misma media, distinto riesgo',enunciado:'La tienda A vende en promedio 100 unidades diarias con desviación estándar 5; la B, 100 con desviación 40. Suponiendo ventas normales, ¿cuánto inventario necesita cada una al inicio del día para no quedarse sin producto el 95 % de los días?',pistas:['Busca el percentil 95 de cada distribución.','El percentil 95 de una normal está a 1,645 desviaciones de la media.','Inventario ≈ media + 1,645 σ.'],solucion:'A: 100 + 1,645 × 5 ≈ 108 unidades. B: 100 + 1,645 × 40 ≈ 166 unidades. Con la misma media, B necesita 58 unidades más de stock de seguridad por su variabilidad.',conexion:'Por eso un buen pronóstico entrega un intervalo y no solo un número.'},
+ {cat:'Estadística',titulo:'Significativo pero irrelevante',enunciado:'Con 2 millones de usuarios por grupo, un A/B muestra que la conversión sube de 3,00 % a 3,03 % con p = 0,01. El equipo quiere lanzar. ¿Qué preguntas haces?',pistas:['¿Qué dice el p-valor y qué no dice?','¿Cuánto vale 0,03 puntos en pesos?','¿Cuál era el efecto mínimo que importaba antes del experimento?'],solucion:'Con muestras enormes cualquier diferencia diminuta sale significativa. Hay que mirar el intervalo de confianza del efecto, traducirlo a ingresos y compararlo con el costo de lanzar y mantener el cambio, y contrastarlo con el efecto mínimo relevante (MDE) definido antes. Significancia estadística no es relevancia práctica.',conexion:'Reportar el tamaño del efecto con su intervalo es lo que separa un análisis útil de uno que solo dice "p < 0,05".'},
+ {cat:'Estadística',titulo:'El promedio de promedios',enunciado:'Tres sucursales: A hizo 100 ventas con ticket promedio de $50.000; B, 10 ventas con ticket de $200.000; C, 90 ventas con ticket de $60.000. El gerente dice que el ticket promedio de la empresa es $103.333. ¿Está bien?',pistas:['¿Cuántas ventas hay en total?','¿Pesa lo mismo B, con 10 ventas, que A, con 100?','Calcula ingreso total entre ventas totales.'],solucion:'No: promedió los promedios sin ponderar. Ingreso total = 5.000.000 + 2.000.000 + 5.400.000 = 12.400.000 en 200 ventas: ticket promedio de $62.000.',conexion:'Agregar mal es uno de los errores más frecuentes en reportes, y un primo de la paradoja de Simpson.'}
+]);
+var CATS=['Lógica','Probabilidad','Estadística','Estimación Fermi','SQL','Algoritmos','Caso de negocio','Datos sospechosos'];
+
+/* ---------- datos: plan semanal de la F0 ---------- */
+// [título, [[tarea, id del ítem relacionado, horas], ...]]
+var F0_WEEKS=[
+ ['Arranque con Advent of Code',[['Advent of Code, días 1 a 3, parte 1, sin IA','f0c',3],['The Farmer Was Replaced: movimiento y primeros bucles','f0a',3],['Seeing Theory, cap. 1: probabilidad básica','f0d',1.5]]],
+ ['Bucles, funciones y más retos',[['Advent of Code, días 4 a 6, parte 1','f0c',3],['Kaggle Learn Python: lecciones 1 a 3','f0b',2.5],['The Farmer Was Replaced: funciones','f0a',2]]],
+ ['Python con estructuras de datos',[['Kaggle Learn Python: lecciones 4 a 7','f0b',3],['The Farmer Was Replaced: listas y diccionarios','f0a',2.5],['StatQuest: histogramas, media, varianza y desviación estándar','f0e',2]]],
+ ['Semana corta de fin de año',[['Seeing Theory, caps. 2 y 3: distribuciones','f0d',2.5],['Pólya: leer la primera parte y resolver 3 problemas','f0g',3],['Repaso libre: retos de Advent of Code pendientes','f0c',2]]],
+ ['Álgebra lineal visual',[['3Blue1Brown, caps. 1 a 4: vectores y transformaciones','f0f',3],['StatQuest: distribución normal y p-valor','f0e',2.5],['Pólya: 3 problemas más','f0g',2]]],
+ ['Inferencia y matrices',[['3Blue1Brown, caps. 5 a 7: determinante, inversa, sistemas','f0f',2.5],['Seeing Theory, cap. 4: inferencia frecuentista','f0d',2.5],['The Farmer Was Replaced: un algoritmo de búsqueda u ordenamiento','f0a',2.5]]],
+ ['Caso F0, parte 1',[['Elegir un conjunto de Datos Abiertos Bogotá y escribir 3 preguntas','f0-case',2],['Notebook: limpieza y respuesta a las preguntas','f0-case',4],['Pólya: los últimos 4 problemas','f0g',1.5]]],
+ ['Caso F0, parte 2 y simulacro',[['Página de conclusiones para alguien que no programa','f0-case',3],['Simulacro: explicar en voz alta tres problemas resueltos','f0-check',2],['Colchón para lo que haya quedado pendiente','',2.5]]]
+];
+
+/* ---------- datos: banco de entrevistas ---------- */
+var IV_AREAS=['SQL','Estadística','ML','Sistemas de IA','Producto'];
+var IV=[
+ // [id, área, fase, pregunta, respuesta modelo]
+ ['iv-sql-01','SQL','F1','¿Qué diferencia hay entre WHERE y HAVING?','WHERE filtra filas antes de agrupar; HAVING filtra grupos después del GROUP BY y puede usar agregados (HAVING COUNT(*) > 5). Si un filtro no depende de un agregado, va en WHERE: reduce filas antes y es más eficiente.'],
+ ['iv-sql-02','SQL','F1','ROW_NUMBER, RANK y DENSE_RANK: ¿cómo se comportan con empates y cuándo usarías cada uno?','ROW_NUMBER numera sin repetir (1, 2, 3, 4) y desempata de forma arbitraria si el ORDER BY no lo define. RANK repite en empates y salta (1, 1, 3). DENSE_RANK repite sin saltar (1, 1, 2). Top N exacto por grupo: ROW_NUMBER. "El segundo valor distinto" o incluir todos los empatados: DENSE_RANK.'],
+ ['iv-sql-03','SQL','F1','Haces un LEFT JOIN y luego filtras en el WHERE por una columna de la tabla derecha. ¿Qué pasa?','El LEFT JOIN se vuelve INNER JOIN en la práctica: las filas sin coincidencia traen NULL en la tabla derecha y la condición del WHERE las elimina. La condición debe ir en el ON, o el WHERE debe aceptar explícitamente el NULL.'],
+ ['iv-sql-04','SQL','F1','¿Cómo encuentras y limpias usuarios duplicados por correo?','Detectar: SELECT LOWER(TRIM(email)), COUNT(*) FROM usuarios GROUP BY 1 HAVING COUNT(*) > 1. Para quedarte con uno: ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY creado) y conservar la fila 1. Clave: normalizar mayúsculas y espacios antes, y acordar qué registro es el "bueno".'],
+ ['iv-sql-05','SQL','F1','¿Cómo calcularías la retención a 7 días de los usuarios que se registraron en enero?','Primero aclarar la definición: ¿actividad exactamente el día 7 o en cualquier día del 1 al 7? Luego: CTE con la fecha de registro de la cohorte, join con eventos en la ventana acordada, COUNT(DISTINCT usuario) retenidos dividido por el tamaño de la cohorte. Hacer la pregunta de definición es parte de la respuesta.'],
+ ['iv-sql-06','SQL','F1','¿Por qué COUNT(*), COUNT(col) y COUNT(DISTINCT col) pueden dar resultados distintos?','COUNT(*) cuenta filas; COUNT(col) ignora los NULL de esa columna; COUNT(DISTINCT col) además quita repetidos. Que difieran es información: revela faltantes o duplicados.'],
+ ['iv-sql-07','SQL','F1','¿Cómo calculas el total acumulado de ventas mes a mes?','Agrega primero por mes en una CTE y luego: SUM(total) OVER (ORDER BY mes ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Ojo: sin ROWS, el marco por defecto es RANGE y con empates en el ORDER BY suma de más.'],
+ ['iv-est-01','Estadística','F1','Explica un p-valor a un gerente.','"Si el cambio no tuviera ningún efecto, veríamos una diferencia como esta o mayor solo el 3 % de las veces." No es la probabilidad de que la hipótesis sea cierta ni dice qué tan grande es el efecto: para eso va el intervalo de confianza.'],
+ ['iv-est-02','Estadística','F1','Error tipo I y tipo II: ¿cuál importa más?','Tipo I: falso positivo (probabilidad α). Tipo II: falso negativo (β); la potencia es 1 − β. Cuál importa más depende del costo: lanzar algo que no sirve contra dejar pasar una mejora real. En un tamizaje médico duele más el falso negativo; en un cambio costoso de producto, el falso positivo.'],
+ ['iv-est-03','Estadística','F1','¿Qué significa un intervalo de confianza del 95 %?','Que el procedimiento, repetido con muchas muestras, produce intervalos que contienen el valor real el 95 % de las veces. En la interpretación frecuentista no es "95 % de probabilidad de que el valor esté en este intervalo" (eso es un intervalo de credibilidad bayesiano).'],
+ ['iv-est-04','Estadística','F0','¿Media o mediana para reportar el ingreso típico de los clientes?','Mediana: los ingresos son sesgados a la derecha y unos pocos valores altos inflan la media. Reportar ambas cuando difieren mucho comunica la forma de la distribución.'],
+ ['iv-est-05','Estadística','F1','¿Qué dice el teorema del límite central y por qué importa?','La media muestral se distribuye aproximadamente normal con n grande, aunque los datos no lo sean (con varianza finita), con error estándar σ/√n. Es lo que justifica intervalos y pruebas sobre medias. Con colas muy pesadas o n pequeño la aproximación falla.'],
+ ['iv-est-06','Estadística','F1','Corriste 20 pruebas con α = 0,05 y una salió significativa. ¿Celebras?','No todavía: por azar esperas un falso positivo en 20 pruebas, y la probabilidad de al menos uno es 1 − 0,95²⁰ ≈ 64 %. Corrige por comparaciones múltiples (Holm, Bonferroni, FDR) o define la métrica principal antes del experimento.'],
+ ['iv-est-07','Estadística','F2','¿Qué es la paradoja de Simpson? Da un ejemplo.','Una tendencia que aparece en cada grupo se invierte al juntar los grupos, por una variable de confusión repartida de forma desigual. Ejemplo: un tratamiento funciona mejor en casos leves y en graves, pero peor en total porque se dio sobre todo a casos graves. Solución: segmentar y pensar el mecanismo causal.'],
+ ['iv-ml-01','ML','F2','Explica el balance entre sesgo y varianza.','Sesgo: error por supuestos demasiado simples (subajuste). Varianza: sensibilidad excesiva al conjunto de entrenamiento (sobreajuste). Se diagnostica comparando error de entrenamiento y de validación; se ajusta con complejidad del modelo, regularización, más datos o ensambles.'],
+ ['iv-ml-02','ML','F2','¿Por qué no usar accuracy para detectar fraude que ocurre en el 1 % de los casos?','Un modelo que siempre dice "no es fraude" tiene 99 % de accuracy y no sirve. Mejor precisión, recall, PR-AUC, y elegir el umbral con el costo de cada tipo de error.'],
+ ['iv-ml-03','ML','F2','Regularización L1 contra L2.','L1 (lasso) penaliza la suma de |β| y lleva coeficientes exactamente a cero: selecciona variables. L2 (ridge) penaliza la suma de β², encoge sin anular y es estable con variables correlacionadas. Elastic net combina ambas. En ambos casos hay que escalar las variables.'],
+ ['iv-ml-04','ML','F2','¿Qué es la fuga de datos (data leakage) y cómo la detectas?','Información en el entrenamiento que no estaría disponible al predecir: variables posteriores al evento, escalar o imputar con todo el dataset antes de separar, duplicados entre entrenamiento y prueba, separación aleatoria en series de tiempo. Señales: métricas demasiado buenas o una variable que domina la importancia. Se previene con pipelines y separación temporal.'],
+ ['iv-ml-05','ML','F2','Random forest contra gradient boosting.','Random forest: muchos árboles profundos entrenados en paralelo con bootstrap y submuestreo de variables; reduce varianza y funciona bien con poco ajuste. Gradient boosting: árboles poco profundos en secuencia, cada uno corrige los residuos del anterior; reduce sesgo y suele ganar en datos tabulares, pero se sobreajusta más y exige ajustar learning rate y número de árboles (con early stopping).'],
+ ['iv-ml-06','ML','F2','¿Cómo validarías un modelo que pronostica ventas semanales?','Separación temporal: entrenar con el pasado y probar con el futuro, con validación de ventana creciente (TimeSeriesSplit). Comparar siempre contra una línea base ingenua (la semana anterior, o la misma semana del año pasado). Métrica según el negocio: MAE en unidades, o MAPE si se comparan productos de distinta escala (cuidado con ventas cercanas a cero).'],
+ ['iv-ml-07','ML','F2','¿Qué significa un valor SHAP?','La contribución de una variable a la predicción de una observación, frente al valor base (la predicción promedio), según los valores de Shapley de teoría de juegos. Las contribuciones suman la diferencia entre la predicción y la base. Explica qué hace el modelo, no qué causa el resultado en el mundo.'],
+ ['iv-ia-01','Sistemas de IA','F4','Diseña un sistema RAG para responder preguntas sobre el reglamento interno de una empresa.','Ingesta con chunking por secciones y metadatos (fecha, versión, permisos); embeddings y búsqueda híbrida (BM25 + vectorial) con reranking; prompt que exige citar la sección y decir "no está en el reglamento" si no hay evidencia; filtro de permisos por documento; conjunto de preguntas de referencia para evaluar; monitoreo de costo, latencia y preguntas sin respuesta.'],
+ ['iv-ia-02','Sistemas de IA','F4','¿Cómo sabes si tu RAG funciona?','Evaluar por separado la recuperación (recall@k y MRR sobre preguntas cuyo documento correcto conoces) y la generación (fidelidad al contexto, exactitud, citas correctas). Conjunto de prueba versionado, LLM como juez calibrado contra etiquetas humanas y revisión manual de una muestra. En producción: retroalimentación de usuarios y tasa de "no sé".'],
+ ['iv-ia-03','Sistemas de IA','F4','Tu asistente inventa datos que no están en los documentos. ¿Qué haces?','Primero medir dónde falla: ¿la recuperación trae el pasaje correcto? Si no, mejorar chunking, búsqueda o reranking. Si sí, reforzar la instrucción de responder solo con el contexto, exigir citas verificables, abstenerse cuando la similitud es baja y añadir una verificación posterior de cada afirmación contra las fuentes.'],
+ ['iv-ia-04','Sistemas de IA','F4','Usar un LLM como juez: ¿qué riesgos tiene y cómo los controlas?','Sesgos de posición, de longitud y de preferencia por su propio estilo, además de inconsistencia entre corridas. Controles: rúbrica concreta, medir el acuerdo con etiquetas humanas (por ejemplo kappa), intercambiar el orden de las opciones, temperatura baja, repetir o usar varios jueces y auditar una muestra periódicamente.'],
+ ['iv-ia-05','Sistemas de IA','F4','¿Cuándo harías fine-tuning en vez de RAG o prompting?','Prompting primero. RAG cuando el problema es conocimiento privado o que cambia. Fine-tuning para formato, estilo o una tarea estrecha y repetitiva a gran volumen, o para lograr con un modelo más pequeño (y barato) lo que hace uno grande. No es una buena forma de inyectar hechos que cambian.'],
+ ['iv-ia-06','Sistemas de IA','F4','¿Cómo reduces el costo y la latencia de una aplicación con LLM?','Medir tokens y tiempo por paso. Luego: caché de prompts y de respuestas repetidas, enrutar tareas simples a modelos pequeños, recortar el contexto recuperado, streaming para la latencia percibida, procesamiento por lotes para tareas sin prisa y límite de pasos en agentes.'],
+ ['iv-ia-07','Sistemas de IA','F4','¿Qué riesgos de seguridad tiene un agente con acceso a herramientas?','Inyección de instrucciones a través del contenido que lee, fuga de datos y acciones destructivas o irreversibles. Controles: mínimo privilegio, confirmación humana para acciones irreversibles, tratar el contenido externo como datos y no como órdenes, validar las salidas de las herramientas, registros auditables y entornos aislados. Con datos personales, cumplir la Ley 1581 de 2012.'],
+ ['iv-prod-01','Producto','F1','Las órdenes cayeron 10 % esta semana. ¿Cómo lo investigas?','1) Verificar que la caída es real: tracking, pipeline, cambios de definición. 2) Contexto: estacionalidad, festivos, misma semana del año pasado. 3) Descomponer: tráfico × conversión × órdenes por usuario, y por segmento (plataforma, canal, región, nuevos frente a recurrentes). 4) Causas: lanzamientos, precios, incidentes, competencia. Llegar a una hipótesis comprobable.'],
+ ['iv-prod-02','Producto','F1','¿Qué métrica usarías para medir el éxito de la búsqueda en una tienda en línea?','Una principal ligada al valor: proporción de búsquedas que terminan en clic útil o compra, o tiempo hasta encontrar. Guardarraíles: latencia, tasa de búsquedas sin resultados, abandono. Cuidado con "número de búsquedas": puede subir porque la búsqueda empeoró y la gente reintenta.'],
+ ['iv-prod-03','Producto','F1','Diseña un experimento para probar un nuevo precio.','Aleatorizar por usuario (no por visita), métrica principal ingreso por visitante (no solo conversión), tamaño de muestra según el efecto mínimo relevante y la potencia, duración de semanas completas, guardarraíles (cancelaciones, quejas). Riesgos: usuarios que ven dos precios, efecto novedad y restricciones legales o de reputación.'],
+ ['iv-prod-04','Producto','F2','Un modelo nuevo sube el AUC de 0,80 a 0,82. ¿Vale la pena desplegarlo?','Depende. Traducirlo al umbral real de operación: cuántos casos más se capturan y cuánto valen, frente al costo de cambiar y mantener. Una mejora de AUC puede no cambiar nada cerca del umbral que se usa. Validar en sombra o con un A/B antes de reemplazar.'],
+ ['iv-prod-05','Producto','F1','El A/B lleva 3 días, ya es significativo y el PM quiere detenerlo. ¿Qué dices?','Mirar el resultado cada día y parar al primer p < 0,05 infla los falsos positivos. Hay que respetar la duración planeada (al menos una semana completa, por el ciclo semanal y el efecto novedad), o usar un método secuencial diseñado para revisiones intermedias.'],
+ ['iv-prod-06','Producto','F2','¿Cómo estimas el impacto de una campaña que no se aleatorizó?','Con diseños cuasi-experimentales: diferencias en diferencias contra un grupo comparable (revisando tendencias paralelas antes de la campaña), control sintético o regresión discontinua si hubo un umbral de elegibilidad. Declarar los supuestos y lo que no se puede concluir.'],
+ ['iv-prod-07','Producto','F2','Explícale a alguien no técnico qué hace tu modelo de abandono.','Qué predice y para qué decisión sirve; qué tan seguido acierta en términos concretos ("de cada 10 clientes que marcamos, 6 se iban"); qué factores pesan más; qué no hace (no dice por qué se van ni qué los retendría); y cuánto vale actuar sobre la lista.']
+];
+
+/* ---------- datos: tarjetas de estadística ---------- */
+var FC=[
+ // [id, concepto, definición, fórmula, cuándo usarla, trampa común]
+ ['fc-01','Media','Promedio aritmético de los valores.','x̄ = Σxᵢ / n','Datos más o menos simétricos y sin valores extremos.','Un solo valor extremo la arrastra.'],
+ ['fc-02','Mediana','Valor central de los datos ordenados.','Posición (n + 1) / 2','Datos sesgados: ingresos, tiempos de espera, precios.','No refleja el tamaño de las colas.'],
+ ['fc-03','Varianza','Promedio de las desviaciones al cuadrado respecto a la media.','s² = Σ(xᵢ − x̄)² / (n − 1)','Medir dispersión; base de casi todas las pruebas.','Está en unidades al cuadrado; en muestras se divide por n − 1.'],
+ ['fc-04','Desviación estándar','Raíz cuadrada de la varianza.','s = √s²','Dispersión en las mismas unidades de los datos.','No es robusta: con colas pesadas usa IQR o MAD.'],
+ ['fc-05','Rango intercuartílico (IQR)','Distancia entre el percentil 75 y el 25.','IQR = Q3 − Q1','Dispersión robusta; regla de atípicos: fuera de Q1 − 1,5·IQR o Q3 + 1,5·IQR.','En distribuciones muy sesgadas la regla marca demasiados atípicos.'],
+ ['fc-06','Distribución normal','Campana simétrica definida por μ y σ.','68 % / 95 % / 99,7 % a 1, 2 y 3 σ','Errores de medición y medias muestrales.','Muchos datos de negocio (ingresos, ventas) no son normales.'],
+ ['fc-07','Puntaje z','A cuántas desviaciones estándar de la media está un valor.','z = (x − μ) / σ','Comparar variables de escalas distintas; estandarizar.','Convertirlo en percentil solo es válido si la normal aplica.'],
+ ['fc-08','Error estándar','Variabilidad de un estimador (por ejemplo, la media) entre muestras.','SE = s / √n','Construir intervalos y pruebas.','Confundirlo con la desviación estándar de los datos.'],
+ ['fc-09','Teorema del límite central','Con n grande, la media muestral es aproximadamente normal.','x̄ ~ N(μ, σ² / n)','Justifica intervalos y pruebas sobre medias.','Qué tan grande debe ser n depende del sesgo; falla con colas muy pesadas.'],
+ ['fc-10','Intervalo de confianza','Rango de valores plausibles para un parámetro.','x̄ ± t · SE','Reportar la incertidumbre, no solo un número.','No significa "95 % de probabilidad de que el parámetro esté aquí".'],
+ ['fc-11','p-valor','Probabilidad de un resultado al menos tan extremo si H0 fuera cierta.','P(datos tan extremos | H0)','Decidir si se rechaza H0 frente a α.','No mide el tamaño del efecto ni la probabilidad de que H0 sea cierta.'],
+ ['fc-12','Errores tipo I y II','Falso positivo y falso negativo de una prueba.','α = P(rechazar H0 | H0 cierta) · β = P(no rechazar | H1 cierta)','Diseñar pruebas según el costo de cada error.','Bajar α sin aumentar n sube β.'],
+ ['fc-13','Potencia','Probabilidad de detectar un efecto que sí existe.','Potencia = 1 − β','Calcular el tamaño de muestra antes de experimentar.','Con poca potencia no encuentras nada o exageras el efecto que encuentras.'],
+ ['fc-14','Prueba t de Welch','Compara las medias de dos grupos sin suponer varianzas iguales.','t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)','Dos grupos independientes, variable continua.','Si los datos son pareados (antes/después), usa la prueba pareada.'],
+ ['fc-15','Chi-cuadrado de independencia','Prueba si dos variables categóricas están asociadas.','χ² = Σ (O − E)² / E','Tablas de contingencia, tasas de conversión por grupo.','Con frecuencias esperadas menores de 5, usa la prueba exacta de Fisher.'],
+ ['fc-16','Correlación de Pearson','Fuerza de la asociación lineal entre dos variables.','r = cov(X, Y) / (sₓ · s_y)','Relaciones lineales entre variables continuas.','No ve relaciones no lineales, es sensible a atípicos y no implica causa.'],
+ ['fc-17','Regresión lineal','Modela y como combinación lineal de variables más un error.','y = β₀ + β₁x + ε (mínimos cuadrados)','Predecir y estimar efectos manteniendo lo demás constante.','Colinealidad, relaciones no lineales y residuos con varianza no constante.'],
+ ['fc-18','R²','Proporción de la varianza de y explicada por el modelo.','R² = 1 − SS_res / SS_tot','Resumir el ajuste de una regresión.','Siempre sube al agregar variables: usa R² ajustado o validación.'],
+ ['fc-19','Teorema de Bayes','Actualiza una probabilidad con nueva evidencia.','P(A|B) = P(B|A) · P(A) / P(B)','Pruebas diagnósticas, filtros de spam, clasificadores.','Ignorar la tasa base P(A).'],
+ ['fc-20','Distribución binomial','Número de éxitos en n ensayos independientes con probabilidad p.','P(k) = C(n,k) pᵏ (1 − p)ⁿ⁻ᵏ · media = np','Conversiones, defectos, respuestas sí/no.','Los ensayos no siempre son independientes.'],
+ ['fc-21','Distribución de Poisson','Conteo de eventos en un intervalo con tasa λ constante.','P(k) = λᵏ e^(−λ) / k! · media = varianza = λ','Llegadas, llamadas por hora, fallas por día.','Si la varianza supera a la media (sobredispersión), usa binomial negativa.'],
+ ['fc-22','Ley de los grandes números','El promedio muestral se acerca a la media real cuando n crece.','x̄ₙ → μ cuando n → ∞','Entender por qué los promedios grandes son estables.','No "compensa" rachas en el corto plazo (falacia del jugador).'],
+ ['fc-23','Regresión a la media','A un valor extremo suele seguirle uno más cercano al promedio.','Efecto mayor cuanto menor es la correlación entre mediciones','Evaluar intervenciones aplicadas después de un mal resultado.','Atribuir a la intervención una mejora que habría ocurrido igual.'],
+ ['fc-24','Muestreo estratificado','Muestrear por separado dentro de subgrupos definidos.','nₕ proporcional al tamaño del estrato','Asegurar representación; separar entrenamiento y prueba con clases desbalanceadas.','Estratos mal definidos o demasiado pequeños.'],
+ ['fc-25','Tamaño de muestra en un A/B','Usuarios por grupo necesarios para detectar un efecto δ.','n ≈ 16 · p(1 − p) / δ² (α = 0,05, potencia 80 %)','Planear la duración de un experimento.','δ es el efecto mínimo que importa al negocio, no el que esperas ver.']
+];
+var STAGES=['Sin empezar','Idea','Datos','Análisis','Informe','Publicado'];
 
 /* ---------- cálculos ---------- */
 function phaseDone(p){ var all=p.items.length+2, d=0; p.items.forEach(function(it){ if(state.done[it[0]]) d++; }); if(state.done[p.id+'-case']) d++; if(state.done[p.id+'-check']) d++; return {d:d,all:all,f:d/all}; }
@@ -465,7 +634,7 @@ function heroHTML(){
 }
 
 /* ---------- render: vistas ---------- */
-var TABS=[['mercado','Mercado'],['ruta','Ruta'],['logica','Lógica'],['recursos','Recursos'],['casos','Casos reales']];
+var TABS=[['mercado','Mercado'],['ruta','Ruta'],['logica','Lógica'],['practica','Práctica'],['recursos','Recursos'],['casos','Casos reales']];
 function navHTML(){
   var s='<nav class="tabs" aria-label="Secciones"><div class="wrap inner" role="tablist">';
   TABS.forEach(function(t,i){ s+='<button role="tab" id="tab-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'"><span class="n">0'+(i+1)+'</span>'+t[1]+'</button>'; });
@@ -509,7 +678,66 @@ function skcol(c,t,sub,list){ return '<div class="skcol"><h3><span class="dot" s
 
 function itemHTML(id,text,res){
   var on=!!state.done[id];
-  return '<li class="it'+(on?' done':'')+'"><input type="checkbox" id="c-'+id+'" data-item="'+id+'"'+(on?' checked':'')+'><label for="c-'+id+'"><span>'+esc(text)+'</span>'+(res?'<span class="r">'+esc(res)+'</span>':'')+'</label></li>';
+  var note=state.notes[id]||'', op=!!ui.noteOpen[id];
+  return '<li class="it'+(on?' done':'')+'"><input type="checkbox" id="c-'+id+'" data-item="'+id+'"'+(on?' checked':'')+'><label for="c-'+id+'"><span>'+esc(text)+'</span>'+(res?'<span class="r">'+esc(res)+'</span>':'')+'</label>'+
+    '<button class="nb'+(note?' has':'')+'" data-act="note" data-id="'+id+'" aria-expanded="'+op+'" aria-label="Nota de este ítem">'+(note?'nota ·':'nota')+'</button>'+
+    (op?'<div class="nt"><textarea id="n-'+id+'" data-note="'+id+'" aria-label="Nota" placeholder="Qué aprendiste, dónde te atascaste, enlaces…">'+esc(note)+'</textarea></div>':'')+'</li>';
+}
+
+/* ---------- bitácora ---------- */
+function pad2(n){ return ('0'+n).slice(-2); }
+function isoDay(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function parseDay(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m?new Date(+m[1],+m[2]-1,+m[3]):null; }
+function fmtDay(d){ return d.getDate()+' '+MES[d.getMonth()]; }
+function fmtH(h){ return (Math.round(h*10)/10).toString().replace('.',','); }
+function logStats(){
+  var h=state.hours||8, n=new Date(), today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var days=Math.round((today-startDate())/864e5)+1;
+  var monday=new Date(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7));
+  var real=0, week=0, set={};
+  state.log.forEach(function(e){ var d=parseDay(e.d); if(!d) return; real+=e.h; if(d>=monday&&d<=today) week+=e.h; if(e.h>0) set[e.d]=1; });
+  var streak=0, c=today; if(!set[isoDay(c)]) c=new Date(c.getFullYear(),c.getMonth(),c.getDate()-1);
+  while(set[isoDay(c)]){ streak++; c=new Date(c.getFullYear(),c.getMonth(),c.getDate()-1); }
+  return {planned:days>0?days/7*h:0, real:real, week:week, streak:streak, h:h};
+}
+function logHTML(){
+  var s=logStats();
+  var out='<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Bitácora de horas</h3><span class="mono muted">real contra plan</span></div>';
+  out+='<div class="sumrow" style="margin-top:0">'+
+    '<div class="sum"><b>'+fmtH(s.week)+' h</b><span>esta semana, de '+s.h+' h</span></div>'+
+    '<div class="sum"><b>'+fmtH(s.real)+' h</b><span>de '+fmtH(Math.round(s.planned))+' h planeadas a hoy</span></div>'+
+    '<div class="sum"><b>'+s.streak+'</b><span>'+(s.streak===1?'día seguido':'días seguidos')+'</span></div></div>';
+  out+='<div class="logf"><div><label for="logD">Fecha</label><input type="date" id="logD" value="'+isoDay(new Date())+'"></div>'+
+    '<div><label for="logH">Horas</label><input type="number" id="logH" min="0.25" max="16" step="0.25" value="1"></div>'+
+    '<div class="wide"><label for="logN">Qué hiciste (opcional)</label><input type="text" id="logN" maxlength="200" placeholder="Ej.: Kaggle Python, lección 2"></div>'+
+    '<div><button class="btn" data-act="log-add">Registrar</button></div></div>';
+  if(ui.logMsg) out+='<p class="save warn">'+esc(ui.logMsg)+'</p>';
+  var last=state.log.slice().sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:(b.t||0)-(a.t||0); }).slice(0,5);
+  if(last.length) out+='<ul class="loglist">'+last.map(function(e){ var d=parseDay(e.d); return '<li><span class="m">'+esc(d?fmtDay(d):e.d)+'</span><span class="m">'+fmtH(e.h)+' h</span><span class="x">'+esc(e.n||'')+'</span><button class="nb" data-act="log-del" data-t="'+esc(e.t)+'" aria-label="Borrar registro">borrar</button></li>'; }).join('')+'</ul>';
+  else out+='<p class="mono muted">Todavía no hay registros. Anota cada sesión, aunque sea de 20 minutos.</p>';
+  return out+'</div>';
+}
+
+/* ---------- plan semanal F0 ---------- */
+function weeksHTML(){
+  var st=startDate(), now=new Date(), h=state.hours||8, wF0=Math.ceil(PHASES[0].hours/h);
+  var s='<div class="box"><div class="lab">Plan semana a semana</div><p class="mono muted" style="margin-bottom:4px">8 semanas de 7,5 h. A tu ritmo ('+h+' h/semana) la F0 dura '+wF0+' semanas: estira o comprime el plan. Si no empiezas en diciembre, usa los retos de Advent of Code de años anteriores.</p>';
+  F0_WEEKS.forEach(function(w,i){
+    var ws=addWeeks(st,i), we=addWeeks(st,i+1), cur=now>=ws&&now<we;
+    s+='<div class="wk'+(cur?' now':'')+'"><span class="d">S'+(i+1)+(cur?' · hoy':'')+'<br>'+fmtDay(ws)+'</span><div><b>'+esc(w[0])+'</b><ul>'+
+      w[1].map(function(t){ return '<li'+(t[1]&&state.done[t[1]]?' class="ok"':'')+'>'+esc(t[0])+' <span class="mono muted">'+fmtH(t[2])+' h</span></li>'; }).join('')+'</ul></div></div>';
+  });
+  return s+'</div>';
+}
+
+/* ---------- respaldo ---------- */
+function backupHTML(){
+  var s='<div class="card stack"><h3>Respaldo del progreso</h3><p style="font-size:.9rem" class="muted">Fuera de claude.ai el avance vive solo en este navegador. Exporta el progreso para pasarlo a otro equipo o al artifact, e impórtalo allá.</p>';
+  s+='<div class="row"><button class="btn ghost" data-act="exp">'+(ui.showExp?'Ocultar exportación':'Exportar progreso')+'</button>'+(ui.showExp?'<button class="btn ghost" data-act="copy">Copiar</button>':'')+'</div>';
+  if(ui.showExp) s+='<textarea id="expTxt" readonly aria-label="Progreso exportado">'+esc(JSON.stringify(state))+'</textarea>';
+  s+='<label for="impTxt" class="mono muted">Importar: pega aquí un progreso exportado. Reemplaza el avance actual.</label><textarea id="impTxt" placeholder="{&quot;done&quot;:{…},&quot;hours&quot;:8,…}">'+esc(ui.impTxt||'')+'</textarea>';
+  s+='<div class="row"><button class="btn'+(ui.impArm?'':' ghost')+'" data-act="imp">'+(ui.impArm?'Confirmar: reemplazar mi avance':'Importar')+'</button><span class="save '+ui.bkCls+'">'+esc(ui.bkMsg)+'</span></div>';
+  return s+'</div>';
 }
 function viewRuta(){
   var sc=schedule(), cur=curPhase(), h=state.hours||8;
@@ -520,6 +748,7 @@ function viewRuta(){
     '<div class="ctl"><label for="start">Mes de inicio</label><input type="month" id="start" value="'+esc(state.start||'2026-12')+'"></div>'+
     '<div class="ctl"><p class="mono">Meta estimada: <b>'+fmt(sc.rows[5].start)+'</b> · '+sc.weeks+' semanas</p><p class="save '+saveCls+'" data-save>'+esc(saveMsg||' ')+'</p></div>'+
    '</div>';
+  s+=logHTML();
   // próximos pasos
   var nxt=[]; PHASES.forEach(function(p){ p.items.forEach(function(it){ if(!state.done[it[0]]&&nxt.length<3) nxt.push(p.code+' · '+it[1]); }); });
   if(nxt.length) s+='<div class="box"><div class="lab">Próximos pasos</div><ul class="next" style="margin:0;padding-left:18px;font-size:.92rem">'+nxt.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
@@ -530,11 +759,13 @@ function viewRuta(){
     s+='<div class="pbar"><i style="width:'+(pd.f*100)+'%"></i></div>';
     s+='<div class="ph-b" id="pb-'+p.id+'"'+(open?'':' hidden')+'>';
     s+='<p class="goal">'+esc(p.goal)+'</p>';
+    if(p.id==='f0') s+=weeksHTML();
     s+='<ul class="items">'+p.items.map(function(it){return itemHTML(it[0],it[1],it[2]);}).join('')+'</ul>';
     s+='<div class="box"><div class="lab">Caso real · portafolio</div><ul class="items">'+itemHTML(p.id+'-case',p.caseT,p.caseD)+'</ul></div>';
     s+='<div class="box"><div class="lab">Simulacro de entrevista</div><ul class="items">'+itemHTML(p.id+'-check','Superar el simulacro de '+p.code,p.check)+'</ul></div>';
     s+='</div></article>';
   });
+  s+=backupHTML();
   s+='<p class="note">Sobre certificados: los gratuitos de Kaggle Learn y del Agents Course de Hugging Face suman al CV. Si vas a pagar uno solo, que sea una certificación asociada del proveedor cloud que elijas en la F3.</p>';
   return s+'</section>';
 }
@@ -572,6 +803,71 @@ function viewLogica(){
 function weekRow(d,t,m){ return '<span class="d">'+d+'</span><span>'+esc(t)+'</span><span class="m">'+m+' min</span>'; }
 function rule(k,t){ return '<div class="rule"><b>'+k+'</b><span>'+esc(t)+'</span></div>'; }
 function rung(l,ph,t,d){ return '<div class="rung"><div class="lv">'+l+'<small>'+ph+'</small></div><div><h3>'+esc(t)+'</h3><p style="font-size:.9rem">'+esc(d)+'</p></div></div>'; }
+
+/* ---------- práctica: entrevistas y tarjetas ---------- */
+var IV_RATE=['No la sé','En duda','La domino'];
+function fcBox(id){ var b=state.fc[id]; return b===2||b===3?b:1; }
+function fcPick(excl){
+  var W={1:6,2:3,3:1}, pool=FC.filter(function(c){ return c[0]!==excl; }), tot=0;
+  pool.forEach(function(c){ tot+=W[fcBox(c[0])]; });
+  var r=Math.random()*tot;
+  for(var i=0;i<pool.length;i++){ r-=W[fcBox(pool[i][0])]; if(r<0) return pool[i][0]; }
+  return pool[pool.length-1][0];
+}
+function fcHTML(){
+  if(!ui.fcCur) ui.fcCur=fcPick(null);
+  var c=FC.filter(function(x){ return x[0]===ui.fcCur; })[0]||FC[0], cnt={1:0,2:0,3:0};
+  FC.forEach(function(x){ cnt[fcBox(x[0])]++; });
+  var s='<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Tarjetas de estadística</h3><span class="mono muted">'+FC.length+' conceptos</span></div>';
+  s+='<div class="boxes">'+[[1,'por aprender'],[2,'en repaso'],[3,'dominadas']].map(function(b){ return '<div class="sum"><b>'+cnt[b[0]]+'</b><span>'+b[1]+'</span></div>'; }).join('')+'</div>';
+  s+='<div class="box fc"><div class="row" style="justify-content:space-between"><span class="lab" style="margin:0">Concepto</span><span class="pill">caja '+fcBox(c[0])+'</span></div><p class="term">'+esc(c[1])+'</p>';
+  if(ui.fcShow){
+    s+='<dl class="kv"><dt>Qué es</dt><dd>'+esc(c[2])+'</dd><dt>Fórmula</dt><dd class="fx">'+esc(c[3])+'</dd><dt>Cuándo</dt><dd>'+esc(c[4])+'</dd><dt>Trampa</dt><dd>'+esc(c[5])+'</dd></dl>';
+    s+='<div class="row"><button class="btn ghost" data-act="fc-bad">No la sabía</button><button class="btn" data-act="fc-ok">La sabía</button></div>';
+  } else {
+    s+='<p class="muted" style="font-size:.9rem">Antes de voltearla, di en voz alta qué es, su fórmula y cuándo la usarías.</p>';
+    s+='<div class="row"><button class="btn" data-act="fc-show">Ver respuesta</button><button class="btn ghost" data-act="fc-skip">Saltar</button></div>';
+  }
+  s+='</div><p class="note">Las que no sabes vuelven a la caja 1 y salen más seguido; cada acierto la sube una caja.</p></div>';
+  return s;
+}
+function viewPractica(){
+  var areas=['todas'].concat(IV_AREAS), dom=0, duda=0;
+  IV.forEach(function(q){ if(state.iv[q[0]]===2) dom++; else if(state.iv[q[0]]===1) duda++; });
+  var s='<section class="view" aria-labelledby="h-pra">';
+  s+='<div class="sechead"><span class="eyebrow">Entrenamiento · entrevistas y repaso</span><h2 id="h-pra">Práctica para entrevistas</h2><p>Responde en voz alta o por escrito antes de ver la respuesta modelo, y califícate con honestidad. Las preguntas marcadas "en duda" son las que debes repasar antes de cada simulacro.</p></div>';
+  s+=fcHTML();
+  s+='<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Banco de preguntas</h3><span class="mono muted">'+dom+' dominadas · '+duda+' en duda · '+IV.length+' en total</span></div>';
+  s+='<div class="pbar" style="border-radius:3px"><i style="width:'+(dom/IV.length*100)+'%"></i></div>';
+  s+='<div class="chips" role="group" aria-label="Filtrar por área">'+areas.map(function(a){ return '<button class="chip" data-ivf="'+esc(a)+'" aria-pressed="'+(ui.ivF===a)+'">'+(a==='todas'?'Todas':esc(a))+'</button>'; }).join('')+'</div></div>';
+  s+='<div class="stack">'+IV.filter(function(q){ return ui.ivF==='todas'||q[1]===ui.ivF; }).map(function(q){
+    var op=!!ui.ivOpen[q[0]], v=state.iv[q[0]];
+    return '<div class="card qa"><div class="meta row"><span class="pill">'+esc(q[1])+'</span><span class="pill ph">'+esc(q[2])+'</span>'+(v===2?'<span class="pill free">dominada</span>':v===1?'<span class="pill pay">en duda</span>':'')+'</div>'+
+      '<p class="qq">'+esc(q[3])+'</p>'+(op?'<p class="reveal">'+esc(q[4])+'</p>':'')+
+      '<div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-act="iv-show" data-id="'+q[0]+'" aria-expanded="'+op+'">'+(op?'Ocultar respuesta':'Ver respuesta')+'</button>'+
+      '<div class="chips" role="group" aria-label="Autoevaluación">'+IV_RATE.map(function(l,i){ return '<button class="chip" data-act="iv-rate" data-id="'+q[0]+'" data-v="'+i+'" aria-pressed="'+(v===i)+'">'+l+'</button>'; }).join('')+'</div></div></div>';
+  }).join('')+'</div>';
+  return s+'</section>';
+}
+
+/* ---------- portafolio ---------- */
+function portGet(id){ var p=state.port[id]; return {st:p&&p.st>=0&&p.st<STAGES.length?p.st:0, url:(p&&typeof p.url==='string')?p.url:''}; }
+function validUrl(u){ return /^https?:\/\/[^\s"'<>]+$/.test(u||''); }
+function plink(u){ return validUrl(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">Abrir repositorio</a>':''; }
+function portCtl(id){
+  var p=portGet(id);
+  return '<div class="port"><div><label for="ps-'+id+'">Estado</label><select id="ps-'+id+'" data-port="'+id+'">'+STAGES.map(function(x,i){ return '<option value="'+i+'"'+(p.st===i?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>'+
+    '<div><label for="pu-'+id+'">Repositorio</label><input type="url" id="pu-'+id+'" data-portu="'+id+'" value="'+esc(p.url)+'" placeholder="https://github.com/…"></div>'+
+    '<div class="plink" data-plink="'+id+'">'+plink(p.url)+'</div></div>';
+}
+function portSummary(){
+  var ids=PHASES.map(function(p){ return p.id+'-case'; }).concat(CASES.map(function(c){ return c[6]; })), cnt=STAGES.map(function(){ return 0; });
+  ids.forEach(function(id){ cnt[portGet(id).st]++; });
+  var s='<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Tu portafolio</h3><span class="mono muted">meta: 3 casos publicados</span></div>';
+  s+='<div class="stagebar">'+STAGES.map(function(x,i){ return '<div'+(i===STAGES.length-1?' class="last"':'')+'><b>'+cnt[i]+'</b><span>'+x+'</span></div>'; }).join('')+'</div>';
+  s+='<div>'+PHASES.map(function(p){ return '<div class="prow"><span class="code">'+p.code+'</span><div><b>'+esc(p.caseT)+'</b>'+portCtl(p.id+'-case')+'</div></div>'; }).join('')+'</div>';
+  return s+'<p class="note">Un caso cuenta como publicado cuando tiene repositorio con README del problema de negocio, informe de una página y conclusiones honestas sobre sus límites.</p></div>';
+}
 
 function todayChal(){ var d=new Date(), n=Math.floor(d.getTime()/864e5); var c=BANK[n%BANK.length]; return c; }
 function chalHTML(){
@@ -611,9 +907,10 @@ function viewCasos(){
   s+='<div class="sechead"><span class="eyebrow">Portafolio · problemas de empresas reales</span><h2 id="h-cas">Banco de casos reales</h2><p>Cada caso empieza como lo plantearía un gerente, no como un ejercicio. Documenta siempre cuatro cosas: el problema de negocio, la decisión que habilita, el impacto estimado y las limitaciones.</p></div>';
   s+='<div class="card feature stack"><span class="eyebrow">El caso que más pesa</span><h3 style="font-size:1.3rem">Un cliente real, aunque sea pequeño</h3><p style="font-size:.93rem">Ofrece un análisis gratuito a un negocio local, una fundación o una organización con la que ya trabajes. Un problema real con un testimonio vale más que tres datasets de Kaggle.</p>'+
    '<ol style="margin:0;padding-left:20px;font-size:.92rem;display:flex;flex-direction:column;gap:4px"><li>Entrevista de 30 minutos: ¿qué decisión les cuesta tomar hoy?</li><li>Acuerdo escrito sobre los datos: qué usas, cómo los anonimizas y que nada se publica sin permiso (Ley 1581 de 2012).</li><li>Entrega en dos semanas: hallazgos, una recomendación y lo que no se puede concluir.</li><li>Pide un testimonio y publica el caso con los datos anonimizados.</li></ol></div>';
+  s+=portSummary();
   s+='<div class="chips" role="group" aria-label="Filtrar por sector">'+secs.map(function(c){return '<button class="chip" data-casef="'+c+'" aria-pressed="'+(ui.caseF===c)+'">'+(c==='todos'?'Todos':c)+'</button>';}).join('')+'</div>';
   s+='<div class="grid2">'+CASES.filter(function(c){return ui.caseF==='todos'||c[0]===ui.caseF;}).map(function(c){
-    return '<div class="card case"><div class="meta row"><span class="pill">'+esc(c[0])+'</span><span class="pill ph">'+esc(c[4])+'</span></div><p class="q">'+esc(c[1])+'</p><dl><dt>Datos</dt><dd>'+esc(c[2])+'</dd><dt>Técnica</dt><dd>'+esc(c[3])+'</dd><dt>Entregable</dt><dd>'+esc(c[5])+'</dd></dl></div>';
+    return '<div class="card case"><div class="meta row"><span class="pill">'+esc(c[0])+'</span><span class="pill ph">'+esc(c[4])+'</span></div><p class="q">'+esc(c[1])+'</p><dl><dt>Datos</dt><dd>'+esc(c[2])+'</dd><dt>Técnica</dt><dd>'+esc(c[3])+'</dd><dt>Entregable</dt><dd>'+esc(c[5])+'</dd></dl>'+portCtl(c[6])+'</div>';
   }).join('')+'</div>';
   return s+'</section>';
 }
@@ -622,8 +919,8 @@ function viewCasos(){
 var root=document.getElementById('root');
 function render(){
   var y=window.scrollY;
-  var v=ui.tab==='mercado'?viewMercado():ui.tab==='ruta'?viewRuta():ui.tab==='logica'?viewLogica():ui.tab==='recursos'?viewRecursos():viewCasos();
-  root.innerHTML=heroHTML()+navHTML()+'<main><div class="wrap">'+v+'</div></main><footer><div class="wrap">Plan elaborado en noviembre de 2026. Las cifras de mercado provienen de las fuentes citadas en la pestaña Mercado; revísalas cada seis meses.</div></footer>';
+  var v=ui.tab==='mercado'?viewMercado():ui.tab==='ruta'?viewRuta():ui.tab==='logica'?viewLogica():ui.tab==='practica'?viewPractica():ui.tab==='recursos'?viewRecursos():viewCasos();
+  root.innerHTML=heroHTML()+navHTML()+'<main><div class="wrap">'+v+'</div></main><footer><div class="wrap">Plan elaborado en noviembre de 2026. Las cifras de mercado provienen de las fuentes citadas en la pestaña Mercado; revísalas cada seis meses. Versión pública: <a href="https://andresmorenos.github.io/DSLearning/" target="_blank" rel="noopener">GitHub Pages</a>.</div></footer>';
   window.scrollTo(0,y);
 }
 function rerenderChal(){ var el=document.getElementById('chal'); if(el) el.innerHTML=chalHTML(); }
@@ -641,18 +938,59 @@ root.addEventListener('click',function(e){
   var tg=e.target.closest('[data-toggle]'); if(tg){ var pid=tg.getAttribute('data-toggle'); var b=document.getElementById('pb-'+pid); var o=b.hasAttribute('hidden'); ui.open[pid]=o; if(o) b.removeAttribute('hidden'); else b.setAttribute('hidden',''); tg.setAttribute('aria-expanded',String(o)); return; }
   var rf=e.target.closest('[data-resf]'); if(rf){ ui.resF=rf.getAttribute('data-resf'); render(); return; }
   var cf=e.target.closest('[data-casef]'); if(cf){ ui.caseF=cf.getAttribute('data-casef'); render(); return; }
+  var vf=e.target.closest('[data-ivf]'); if(vf){ ui.ivF=vf.getAttribute('data-ivf'); render(); return; }
   var a=e.target.closest('[data-act]'); if(a){ act(a.getAttribute('data-act'),a); }
 });
 root.addEventListener('keydown',function(e){ var g=e.target.closest&&e.target.closest('[data-goto]'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); g.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
 root.addEventListener('change',function(e){
   var id=e.target.getAttribute('data-item');
   if(id){ if(e.target.checked) state.done[id]=true; else delete state.done[id]; changed(); render(); return; }
+  var nid=e.target.getAttribute('data-note');
+  if(nid){ var nv=e.target.value.trim().slice(0,2000); if(nv) state.notes[nid]=nv; else delete state.notes[nid]; changed(); var nb=root.querySelector('[data-act="note"][data-id="'+nid+'"]'); if(nb){ nb.className='nb'+(nv?' has':''); nb.textContent=nv?'nota ·':'nota'; } return; }
+  var pid=e.target.getAttribute('data-port');
+  if(pid){ var pp=portGet(pid); pp.st=+e.target.value; if(!pp.st&&!pp.url) delete state.port[pid]; else state.port[pid]=pp; changed(); render(); return; }
+  var uid=e.target.getAttribute('data-portu');
+  if(uid){ var uv=e.target.value.trim(), pl=root.querySelector('[data-plink="'+uid+'"]'); if(uv&&!validUrl(uv)){ if(pl) pl.innerHTML='<span class="save warn">Usa una dirección que empiece por https://</span>'; return; } var pu=portGet(uid); pu.url=uv; if(!pu.st&&!pu.url) delete state.port[uid]; else state.port[uid]=pu; changed(); if(pl) pl.innerHTML=plink(uv); return; }
   if(e.target.id==='start'&&e.target.value){ state.start=e.target.value; changed(); render(); }
   if(e.target.id==='hrs'){ state.hours=+e.target.value; changed(); render(); }
 });
 root.addEventListener('input',function(e){ if(e.target.id==='hrs'){ var o=document.getElementById('hrs-o'); if(o) o.textContent=e.target.value+' h'; } });
 
 function act(k,btn){
+  var aid=btn.getAttribute('data-id');
+  if(k==='note'){ ui.noteOpen[aid]=!ui.noteOpen[aid]; render(); var ta=document.getElementById('n-'+aid); if(ta) ta.focus({preventScroll:true}); return; }
+  if(k==='log-add'){
+    var ld=(document.getElementById('logD')||{}).value||'', lh=parseFloat(((document.getElementById('logH')||{}).value||'').replace(',','.')), ln=((document.getElementById('logN')||{}).value||'').trim().slice(0,200);
+    if(!parseDay(ld)){ ui.logMsg='Elige una fecha válida.'; render(); return; }
+    if(!(lh>0&&lh<=16)){ ui.logMsg='Las horas deben estar entre 0,25 y 16.'; render(); return; }
+    ui.logMsg=''; state.log.push({t:Date.now(),d:ld,h:Math.round(lh*4)/4,n:ln}); changed(); render(); return;
+  }
+  if(k==='log-del'){ var lt=+btn.getAttribute('data-t'); state.log=state.log.filter(function(e){ return e.t!==lt; }); changed(); render(); return; }
+  if(k==='exp'){ ui.showExp=!ui.showExp; ui.bkMsg=''; render(); return; }
+  if(k==='copy'){
+    var et=document.getElementById('expTxt'), txt=et?et.value:JSON.stringify(state);
+    var ok=function(){ ui.bkMsg='Copiado al portapapeles'; ui.bkCls='ok'; render(); };
+    var fallback=function(){ try{ et.focus(); et.select(); ui.bkMsg=document.execCommand('copy')?'Copiado al portapapeles':'Selecciona el texto y cópialo'; ui.bkCls=''; }catch(e){ ui.bkMsg='Selecciona el texto y cópialo'; ui.bkCls=''; } render(); };
+    try{ navigator.clipboard.writeText(txt).then(ok,fallback); }catch(e){ fallback(); }
+    return;
+  }
+  if(k==='imp'){
+    var raw=((document.getElementById('impTxt')||{}).value||'').trim(), obj=null;
+    ui.impTxt=raw;
+    try{ obj=JSON.parse(raw); }catch(e){}
+    if(!isObj(obj)||!isObj(obj.done)){ ui.impArm=false; ui.bkMsg='Ese texto no es un progreso exportado válido.'; ui.bkCls='warn'; render(); return; }
+    if(!ui.impArm){ ui.impArm=true; ui.bkMsg='Revisa que sea el progreso correcto y confirma.'; ui.bkCls=''; render(); return; }
+    state=normState(obj); ui.impArm=false; ui.impTxt=''; ui.fcCur=null; changed(); ui.bkMsg='Progreso importado'; ui.bkCls='ok'; render(); return;
+  }
+  if(k==='iv-show'){ ui.ivOpen[aid]=!ui.ivOpen[aid]; render(); return; }
+  if(k==='iv-rate'){ var rv=+btn.getAttribute('data-v'); if(state.iv[aid]===rv) delete state.iv[aid]; else state.iv[aid]=rv; changed(); render(); return; }
+  if(k==='fc-show'){ ui.fcShow=true; render(); return; }
+  if(k==='fc-skip'||k==='fc-ok'||k==='fc-bad'){
+    if(k==='fc-ok') state.fc[ui.fcCur]=Math.min(3,fcBox(ui.fcCur)+1);
+    if(k==='fc-bad') state.fc[ui.fcCur]=1;
+    if(k!=='fc-skip') changed();
+    ui.fcCur=fcPick(ui.fcCur); ui.fcShow=false; render(); return;
+  }
   var c=ui.chal||todayChal();
   if(k==='hint'){ ui.showHints++; rerenderChal(); return; }
   if(k==='sol'){ ui.showSol=true; rerenderChal(); return; }

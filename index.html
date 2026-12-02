@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de Datos e IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="css">
+/* Layout: cuaderno de ingeniería sobre papel milimetrado; la ruta es una línea de metro con 5 estaciones. */
+:root{
+  --paper:#F1F3F7; --surface:#FFFFFF; --ink:#131A2B; --muted:#596379; --line:#D6DCE7;
+  --grid:rgba(42,75,215,.055); --accent:#2A4BD7; --accent-soft:rgba(42,75,215,.10);
+  --marker:#F4B740; --good:#1E8657; --warn:#B26B12;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1220; --surface:#151C2D; --ink:#E7EBF4; --muted:#9BA5BB; --line:#283149;
+    --grid:rgba(125,150,255,.06); --accent:#839BFF; --accent-soft:rgba(131,155,255,.14);
+    --marker:#E9B54B; --good:#4CC48B; --warn:#E3A24A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1220; --surface:#151C2D; --ink:#E7EBF4; --muted:#9BA5BB; --line:#283149;
+  --grid:rgba(125,150,255,.06); --accent:#839BFF; --accent-soft:rgba(131,155,255,.14);
+  --marker:#E9B54B; --good:#4CC48B; --warn:#E3A24A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.02em}
+.muted{color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.12rem;font-weight:700}
+p{margin:0}
+.mk{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%);padding:0 .1em}
+:root[data-theme="dark"] .mk{color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+
+/* hero */
+header.hero{padding:28px 0 10px}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero .lede{max-width:62ch;margin-top:10px;color:var(--muted)}
+.metro{margin-top:18px;padding:14px 10px 6px}
+.metro svg{width:100%;height:auto;display:block}
+.metro .st{cursor:pointer}
+.metro .st:focus{outline:none}
+.metro .st:focus-visible circle{stroke:var(--marker);stroke-width:4}
+.sumrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sum b{display:block;font-family:var(--f-display);font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.sum span{font-size:.8rem;color:var(--muted)}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin-top:18px}
+nav.tabs .inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .inner::-webkit-scrollbar{display:none}
+nav.tabs button{appearance:none;border:0;background:none;color:var(--muted);font:500 .95rem var(--f-body);padding:12px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+nav.tabs button .n{font-family:var(--f-mono);font-size:.7rem;margin-right:6px;opacity:.7}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main{padding:22px 0 60px}
+section.view{display:flex;flex-direction:column;gap:18px}
+.sechead{display:flex;flex-direction:column;gap:6px}
+.sechead p{color:var(--muted);max-width:66ch}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-family:var(--f-display);font-size:1.9rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tile p{font-size:.86rem}
+.tile .src{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);margin-top:auto}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(110px,38%) 1fr 40px;gap:8px;align-items:center;font-size:.86rem}
+.bar .tr{height:12px;background:var(--accent-soft);border-radius:3px;position:relative;overflow:hidden}
+.bar .fl{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:3px}
+.bar .fl.hi{background:var(--marker)}
+.bar .v{font-family:var(--f-mono);font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.84rem;color:var(--muted);border-left:3px solid var(--marker);padding-left:10px}
+
+/* insight list */
+.ins{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.ins:first-child{border-top:0;padding-top:4px}
+.ins .k{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);padding-top:3px}
+.ins h3{margin-bottom:4px}
+.ins .todo{margin-top:6px;font-size:.9rem}
+.ins .todo b{font-weight:600}
+
+/* skill matrix */
+.skcol h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.skcol ul{margin:0;padding-left:18px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+
+/* route */
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:end}
+.ctl label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=month],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.phase.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ph-h{appearance:none;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.ph-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.code{font-family:var(--f-mono);font-weight:500;font-size:.85rem;color:var(--surface);background:var(--ink);border-radius:6px;padding:4px 7px}
+.phase.cur .code{background:var(--accent)}
+.ph-t small{display:block;color:var(--muted);font-size:.82rem}
+.ph-p{font-family:var(--f-mono);font-size:.78rem;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.pbar{height:4px;background:var(--accent-soft)}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.ph-b{padding:4px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.ph-b[hidden]{display:none}
+.goal{font-size:.93rem}
+.items{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.it{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:8px 6px;border-radius:8px}
+.it:hover{background:var(--accent-soft)}
+.it input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.it label{cursor:pointer;font-size:.93rem}
+.it label .r{display:block;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:2px}
+.it.done label > span:first-child{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.box{border:1px dashed var(--line);border-radius:10px;padding:12px}
+.box .lab{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.save{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.save.ok{color:var(--good)}
+.save.warn{color:var(--warn)}
+.next li{margin:4px 0}
+
+/* chips & resources */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .84rem var(--f-body);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.res{display:flex;flex-direction:column;gap:8px}
+.res .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--f-mono);font-size:.68rem;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.pill.free{color:var(--good);border-color:currentColor}
+.pill.pay{color:var(--warn);border-color:currentColor}
+.pill.ph{color:var(--accent);border-color:currentColor}
+.res h3 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.res h3 a:hover{border-bottom-color:var(--accent)}
+.res p{font-size:.9rem}
+
+/* games ladder */
+.ladder{display:flex;flex-direction:column;gap:0;counter-reset:l}
+.rung{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rung:first-child{border-top:0}
+.rung .lv{font-family:var(--f-display);font-weight:800;font-size:1.4rem;color:var(--accent);line-height:1}
+.rung .lv small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.62rem;color:var(--muted);margin-top:4px}
+
+/* challenge */
+.chal .q{font-size:1rem;white-space:pre-wrap}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 .9rem var(--f-body);padding:9px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+.reveal{border-top:1px solid var(--line);padding-top:10px;font-size:.92rem;white-space:pre-wrap}
+.week{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:.9rem}
+.week .m{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.week .d{font-family:var(--f-mono);font-size:.78rem;color:var(--accent)}
+.rule{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.92rem}
+.rule b{font-family:var(--f-mono);color:var(--accent)}
+
+/* cases */
+.case{display:flex;flex-direction:column;gap:8px}
+.case .q{font-family:var(--f-display);font-size:1.12rem;font-weight:700;line-height:1.2}
+.case dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;margin:0;font-size:.86rem}
+.case dt{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);padding-top:2px}
+.case dd{margin:0}
+.feature{border:2px solid var(--ink)}
+.src-list{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;padding-left:18px;margin:0}
+footer{padding:20px 0 40px;font-size:.8rem;color:var(--muted)}
+@media (max-width:420px){
+  .sum b{font-size:1.2rem}
+  .bar{grid-template-columns:minmax(96px,42%) 1fr 36px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar .fl,.pbar i{transition:width .5s ease}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="state">{"done":{},"hours":8,"start":"2026-12","ts":1795064645709}</script>
+<script id="app">
+(function(){
+"use strict";
+var HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Ruta de Datos e IA</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">\n';
+
+/* ---------- estado ---------- */
+var state;
+try{ state=JSON.parse(document.getElementById('state').textContent); }catch(e){ state={done:{},hours:8,start:"2026-12",ts:0}; }
+if(!state.done) state.done={};
+try{
+  var loc=JSON.parse(localStorage.getItem('rutaDatosIA')||'null');
+  if(loc && loc.ts && loc.ts>(state.ts||0)) state=loc;
+}catch(e){}
+var hot=(window.claude&&window.claude.hot)||null;
+var ui={tab:null,open:{},resF:'todos',caseF:'todos',chal:null,showHints:0,showSol:false,fb:''};
+var artifactNS=null, sampleNS=null, saveTimer=null, saveMsg='', saveCls='';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- datos: fases ---------- */
+var PHASES=[
+ {id:'f0',code:'F0',name:'Cimientos visuales',tag:'Pensar antes de teclear',hours:60,
+  goal:'Construir la lógica de programación y la intuición estadística y matemática con recursos visuales, sin presión de herramientas.',
+  items:[
+   ['f0a','The Farmer Was Replaced hasta dominar bucles, funciones, listas y diccionarios','Juego · Steam · ~15 h'],
+   ['f0b','Python esencial: variables, condicionales, bucles, funciones y estructuras de datos','Kaggle Learn: Python (gratis)'],
+   ['f0c','Advent of Code: resolver sin IA al menos la parte 1 de 6 días','adventofcode.com · diciembre'],
+   ['f0d','Probabilidad, distribuciones e inferencia explicadas de forma visual','Seeing Theory, caps. 1–4'],
+   ['f0e','Estadística básica: media, varianza, distribución normal, p-valor','StatQuest · lista Statistics Fundamentals'],
+   ['f0f','Álgebra lineal con intuición geométrica: vectores, matrices, transformaciones','3Blue1Brown · Essence of Linear Algebra, caps. 1–7'],
+   ['f0g','10 problemas resueltos con el método de Pólya, escritos en un cuaderno','How to Solve It · Pólya']
+  ],
+  caseT:'Mi primer análisis',caseD:'Elige un conjunto de datos abiertos de Bogotá, formula 3 preguntas propias, respóndelas en un notebook y escribe una página de conclusiones para alguien que no programa.',
+  check:'Explica en voz alta, en 3 minutos cada uno, tres problemas que resolviste: cómo los entendiste, qué probaste y qué falló.'},
+ {id:'f1',code:'F1',name:'Analista con criterio',tag:'Datos → decisiones',hours:120,
+  goal:'Limpiar, consultar y explicar datos reales, y saber cuándo una diferencia es real y cuándo es ruido.',
+  items:[
+   ['f1a','pandas: limpieza, joins, groupby, fechas y valores faltantes','Kaggle Learn: Pandas · Think Stats 3e'],
+   ['f1b','SQL avanzado: CTEs, funciones de ventana, 30 problemas de entrevista','DataLemur, de fácil a medio'],
+   ['f1c','Estadística inferencial: intervalos, pruebas de hipótesis, potencia, errores tipo I/II','AI-Assisted Statistics for Data Scientists 3e, caps. 1–3'],
+   ['f1d','Experimentos A/B: diseño, tamaño de muestra y trampas comunes','Trustworthy Online Controlled Experiments'],
+   ['f1e','Visualización y storytelling: un gráfico, un mensaje','matplotlib/seaborn · Storytelling with Data'],
+   ['f1f','Un dashboard en Power BI o Tableau','22 % de las vacantes piden visualización'],
+   ['f1g','Git y GitHub: repos ordenados con README que plantee el problema de negocio','The Missing Semester (MIT), clase de Git']
+  ],
+  caseT:'Patrones en la contratación pública',caseD:'Con los datos de SECOP en datos.gov.co: ¿qué entidades concentran contratos, en qué modalidades y con qué señales de alerta? Entregable: repositorio, informe ejecutivo de una página y dashboard.',
+  check:'Simulacro de SQL cronometrado (3 problemas en 45 min) y presentación de hallazgos en 5 minutos, con una pregunta incómoda del "gerente" al final.'},
+ {id:'f2',code:'F2',name:'Modelos que predicen',tag:'Predicción con juicio',hours:140,
+  goal:'Entrenar, validar e interpretar modelos clásicos y elegir el modelo por el costo de equivocarse, no solo por la métrica.',
+  items:[
+   ['f2a','Aprendizaje estadístico: regresión, clasificación, remuestreo, regularización, árboles','ISLP (gratis), caps. 2–6 y 8'],
+   ['f2b','scikit-learn: pipelines, validación cruzada, métricas, clases desbalanceadas','Géron · Hands-On ML (Scikit-Learn y PyTorch), parte I'],
+   ['f2c','Feature engineering y cómo evitar la fuga de datos (data leakage)','Kaggle Learn: Feature Engineering'],
+   ['f2d','Gradient boosting (XGBoost / LightGBM) y ajuste de hiperparámetros','Documentación oficial + HOML'],
+   ['f2e','Interpretabilidad: importancia por permutación y SHAP','Docs de SHAP · StatQuest'],
+   ['f2f','Introducción a la inferencia causal: confusores, diferencias en diferencias','The Effect (gratis en línea)'],
+   ['f2g','Una competencia Kaggle Playground de punta a punta','kaggle.com/competitions']
+  ],
+  caseT:'Abandono de clientes con umbral por costo',caseD:'Modelo de churn o riesgo de crédito donde el umbral de decisión se elige con una matriz de costos en pesos. Entregable: notebook limpio, explicación con SHAP y recomendación de negocio.',
+  check:'Entrevista de ML conceptual: sesgo y varianza, regularización, por qué AUC y no accuracy, y un caso de producto ("¿cómo medirías si el modelo sirve?").'},
+ {id:'f3',code:'F3',name:'Ingeniería y despliegue',tag:'Del notebook a producción',hours:110,
+  goal:'Llevar datos y modelos a sistemas que se actualizan solos, se pueden consultar y se vigilan.',
+  items:[
+   ['f3a','Terminal, entornos, empaquetado y buenas prácticas de código','The Missing Semester (MIT)'],
+   ['f3b','Servir un modelo con una API (FastAPI) dentro de Docker','Documentación oficial de FastAPI y Docker'],
+   ['f3c','Pipelines y modelado de datos: orquestación simple y dbt o Spark introductorio','Fundamentals of Data Engineering · DataTalks.Club Zoomcamp'],
+   ['f3d','Un proveedor cloud a fondo: almacenamiento, cómputo, base de datos','AWS aparece en 27 % de vacantes; Azure en 16 %'],
+   ['f3e','MLOps: seguimiento de experimentos (MLflow) y monitoreo de deriva','Designing Machine Learning Systems · Chip Huyen'],
+   ['f3f','Redes neuronales desde cero: backpropagation y modelos de lenguaje simples','Karpathy · Zero to Hero (micrograd, makemore)'],
+   ['f3g','Turing Complete: construir un computador desde compuertas lógicas','Juego · Steam']
+  ],
+  caseT:'Siniestralidad vial en Bogotá, automatizado',caseD:'Pipeline que descarga y limpia los datos abiertos de siniestros, un modelo que estima zonas y horas de riesgo servido por API, y un dashboard que se actualiza solo.',
+  check:'Explica la arquitectura en una pizarra: de dónde sale el dato, cómo se actualiza, qué pasa si falla una pieza y cómo te enteras.'},
+ {id:'f4',code:'F4',name:'AI engineering aplicado',tag:'Sistemas con LLMs que se pueden medir',hours:120,
+  goal:'Construir aplicaciones con modelos fundacionales (RAG, agentes) y, sobre todo, evaluarlas con rigor de científico de datos.',
+  items:[
+   ['f4a','Cómo funcionan los LLMs: transformers, tokenización, fine-tuning','Hugging Face LLM Course (gratis)'],
+   ['f4b','GPT desde cero para entender lo que pasa por dentro','Karpathy · "Let\'s build GPT"'],
+   ['f4c','Prompting como diseño de sistema y salidas estructuradas','AI Engineering · Chip Huyen'],
+   ['f4d','RAG: embeddings, bases vectoriales, chunking, búsqueda híbrida','AI Engineering, caps. de RAG · docs de una base vectorial'],
+   ['f4e','Evaluación de sistemas de IA: conjuntos de prueba, métricas, LLM como juez con controles','AI Engineering, caps. de evaluación'],
+   ['f4f','Agentes: herramientas, memoria, planificación (con certificado gratuito)','Hugging Face Agents Course'],
+   ['f4g','Costos, latencia, seguridad y datos personales (Ley 1581 de 2012)','Guías oficiales de la SIC']
+  ],
+  caseT:'Asistente de PQRS medible',caseD:'Sistema que clasifica, resume y responde peticiones con RAG sobre documentos de una organización, con un tablero de evaluación (precisión, alucinaciones, costo por respuesta).',
+  check:'Diseño de sistema: "Diseña un RAG para X. ¿Cómo sabes que funciona? ¿Qué haces cuando falla?"'}
+];
+var TOTAL_H=PHASES.reduce(function(a,p){return a+p.hours;},0);
+
+/* ---------- datos: mercado ---------- */
+var TILES=[
+ ['+34 %','Crecimiento proyectado del empleo de científicos de datos en EE. UU. entre 2024 y 2034. El promedio de todas las ocupaciones es 3 %.','BLS, 2025'],
+ ['19 %','Brecha de empleo entre jóvenes de 22 a 25 años en ocupaciones muy expuestas a la IA y sus pares menos expuestos. Se debe a menos contrataciones, no a despidos.','Stanford Digital Economy Lab, ago 2026'],
+ ['7 de 10','empresas consideran el pensamiento analítico una habilidad esencial. Sigue siendo la n.º 1.','WEF Future of Jobs 2025'],
+ ['39 %','de las habilidades clave de los trabajadores cambiará antes de 2030.','WEF Future of Jobs 2025'],
+ ['56 %','de las vacantes de AI engineer analizadas mencionan evaluación de IA; 50 % mencionan agentes.','KDnuggets, 390 vacantes 2026'],
+ ['52 %','de las vacantes de ML engineer piden a la vez ML tradicional e IA generativa.','InterviewStack, mayo 2026']
+];
+var SKILLS_DS=[['Python',85],['Machine learning',77],['SQL',59],['R',46],['AWS',27],['TensorFlow',23],['Visualización',22],['PyTorch',21],['Deep learning',20],['Spark',19],['NLP',18],['Análisis estadístico',18],['Azure',16],['Big data',16]];
+var SKILLS_AI=[['Python',71,'a'],['LLMs',66,'a'],['Evaluación de IA',56,'b'],['Agentes',50,'b'],['RAG',26,'b']];
+var INSIGHTS=[
+ ['La demanda crece, pero cambia de nombre','El empleo de datos sigue creciendo, pero el rol único de "data scientist" se reparte en ML engineer, analytics engineer, data engineer y AI engineer.','Elige una base profunda (estadística + ML) y dos alas (ingeniería de datos e IA aplicada). Así encajas en varios títulos.'],
+ ['La puerta de entrada se estrechó','Las vacantes junior son las menos comunes y los títulos de posgrado se piden más. En Estados Unidos, la contratación de menores de 25 años cayó en ocupaciones donde la IA automatiza tareas; donde la IA complementa al trabajador, el empleo se mantiene o sube.','Compensa la falta de experiencia con casos reales documentados y apunta a tareas donde la IA te potencia: decidir, verificar, explicar.'],
+ ['El código se abarata; el juicio se encarece','Casi todas las empresas usan IA para escribir código. Lo que no se automatiza con facilidad es definir bien el problema, detectar errores en los datos y evaluar si un resultado es confiable.','Por eso la lógica es la columna del plan: practicas sin IA para formar criterio y usas la IA para revisar, no para pensar por ti.'],
+ ['Lo nuevo: evaluación, RAG y agentes','En vacantes de AI engineer, la evaluación de sistemas aparece más que el prompting. Las habilidades de agentes y bases vectoriales son las de crecimiento más rápido.','La F4 se centra en medir sistemas de IA, donde un perfil con estadística tiene ventaja sobre uno solo de software.'],
+ ['La ingeniería de datos sube el piso','Las menciones de big data y pipelines en vacantes de data scientist se duplicaron en un año; Spark aparece en casi 1 de cada 5.','La F3 no es opcional: un modelo que no llega a producción no cuenta en una entrevista.']
+];
+var SOURCES=[
+ ['BLS · Data Scientists, Occupational Outlook Handbook','https://www.bls.gov/ooh/math/data-scientists.htm'],
+ ['WEF · The Future of Jobs Report 2025','https://www.weforum.org/publications/the-future-of-jobs-report-2025/'],
+ ['Stanford Digital Economy Lab (vía GCN) · Brecha de contratación juvenil, ago 2026','https://gcn.com/ai-hiring-gap-workers-ages-widens/20887/'],
+ ['365 Data Science · Data Scientist Job Outlook 2026 (1.121 vacantes)','https://365datascience.com/career-advice/career-guides/data-scientist-job-outlook-2025/'],
+ ['KDnuggets · The AI Skills That Actually Show Up in Job Postings','https://kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now'],
+ ['InterviewStack (vía DEV) · AI Is Rewriting the ML Engineer Job in 2026','https://dev.to/gnana_6392e836fd500a957dc/ai-is-rewriting-the-machine-learning-engineer-job-in-2026-50pi'],
+ ['DEV · AI Engineer skills, 3.449 vacantes (mayo 2026)','https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l'],
+ ['Lightcast · Takeaways del Stanford AI Index 2026','https://lightcast.io/resources/blog/stanford-ai-2026'],
+ ['LinkedIn · Skills on the Rise 2026','https://news.linkedin.com/2026/Skills-on-the-rise-2026'],
+ ['Valora Analitik · Profesiones que más contratarán en Colombia en 2026 (Adecco)','https://www.valoraanalitik.com/?p=555990'],
+ ['Portafolio · Carreras con más demanda en Colombia (MinTIC)','https://www.portafolio.co/innovacion/las-carreras-con-mas-demanda-laboral-en-colombia-para-2025-segun-eseit-635539'],
+ ['elempleo.com · Ofertas de científico de datos en Bogotá','https://www.elempleo.com/co/ofertas-empleo/bogota/trabajo-cientifico-datos'],
+ ['IT Convergence · Nearshore 2026','https://www.itconvergence.com/blog/2026-forecast-on-nearshore-as-leaders-embrace-ai/']
+];
+
+/* ---------- datos: recursos ---------- */
+var RES=[
+ // [cat, titulo, autor/año, url, gratis?, fases, por qué]
+ ['Libros','How to Solve It','G. Pólya · 1945','https://en.wikipedia.org/wiki/How_to_Solve_It',false,'F0','El método de resolución de problemas más citado: entender, planear, ejecutar, revisar. No envejece.'],
+ ['Libros','Think Stats, 3.ª ed.','Allen B. Downey · 2025','https://greenteapress.com/wp/think-stats-3e/',true,'F0–F1','Estadística enseñada con código Python y datos reales, no con fórmulas. Versión web gratuita del autor.'],
+ ['Libros','AI-Assisted Statistics for Data Scientists, 3.ª ed.','Bruce, Bruce y Gedeck · 2026','https://www.oreilly.com/library/view/ai-assisted-statistics-for/0642572242435/',false,'F1–F2','Es la nueva edición de Practical Statistics for Data Scientists, actualizada con IA, deep learning y LLMs.'],
+ ['Libros','Trustworthy Online Controlled Experiments','Kohavi, Tang y Xu · 2020','https://experimentguide.com/',false,'F1','La referencia de la industria para pruebas A/B, escrita por quienes las dirigieron en Microsoft, Google y LinkedIn.'],
+ ['Libros','Storytelling with Data','Cole Nussbaumer Knaflic · 2015','https://www.storytellingwithdata.com/books',false,'F1','Comunicar un hallazgo es la mitad del trabajo. Corto y práctico.'],
+ ['Libros','An Introduction to Statistical Learning with Python (ISLP)','James, Witten, Hastie, Tibshirani y Taylor · 2023','https://www.statlearning.com/',true,'F2','La base teórica de ML clásico más clara que existe, con laboratorios en Python. PDF gratis.'],
+ ['Libros','Hands-On Machine Learning with Scikit-Learn and PyTorch','Aurélien Géron · oct 2025','https://www.oreilly.com/library/view/-/9798341607972',false,'F2–F4','La edición nueva cambia TensorFlow por PyTorch y añade Hugging Face, transformers y fine-tuning de LLMs.'],
+ ['Libros','The Effect','Nick Huntington-Klein · 2021','https://theeffectbook.net/',true,'F2','Inferencia causal accesible: lo que separa a un analista de alguien que solo correlaciona. Gratis en línea.'],
+ ['Libros','Statistical Rethinking, 2.ª ed.','Richard McElreath · 2020','https://github.com/rmcelreath/stat_rethinking_2026',false,'F2+','Estadística bayesiana y causal. Las clases de 2026 están gratis en YouTube.'],
+ ['Libros','Fundamentals of Data Engineering','Joe Reis y Matt Housley · 2022','https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/',false,'F3','Explica el ciclo de vida del dato sin casarse con herramientas, por eso sigue vigente.'],
+ ['Libros','Designing Machine Learning Systems','Chip Huyen · 2022','https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/',false,'F3','Cómo llevar ML clásico a producción: datos, features, despliegue, monitoreo.'],
+ ['Libros','AI Engineering','Chip Huyen · 2025','https://www.oreilly.com/library/view/ai-engineering/9781098166298/',false,'F4','El texto de referencia para construir y evaluar aplicaciones con modelos fundacionales.'],
+ ['Libros','Ace the Data Science Interview','Nick Singh y Kevin Huo · 2021','https://www.acethedatascienceinterview.com/',false,'F1–F4','Preguntas reales de estadística, ML, SQL y producto. Se complementa con DataLemur.'],
+ ['Cursos y videos','Seeing Theory','Brown University','https://seeing-theory.brown.edu/',true,'F0','Probabilidad e inferencia con visualizaciones interactivas. El arranque ideal para un perfil visual.'],
+ ['Cursos y videos','StatQuest','Josh Starmer · YouTube','https://www.youtube.com/@statquest',true,'F0–F2','Estadística y ML explicados con dibujos, paso a paso.'],
+ ['Cursos y videos','Essence of Linear Algebra','3Blue1Brown · YouTube','https://www.3blue1brown.com/topics/linear-algebra',true,'F0','Álgebra lineal como geometría en movimiento. Ideal para retomar lo visto en la universidad.'],
+ ['Cursos y videos','Kaggle Learn','Kaggle','https://www.kaggle.com/learn',true,'F0–F2','Micro-cursos de Python, pandas, SQL, ML y feature engineering con práctica en el navegador y certificado gratis.'],
+ ['Cursos y videos','Neural Networks: Zero to Hero','Andrej Karpathy · YouTube','https://karpathy.ai/zero-to-hero.html',true,'F3–F4','Construye redes neuronales y un GPT desde cero, línea por línea.'],
+ ['Cursos y videos','Hugging Face LLM Course y Agents Course','Hugging Face','https://huggingface.co/learn',true,'F4','Hechos por el equipo detrás de Transformers. El de agentes da certificado gratis.'],
+ ['Cursos y videos','The Missing Semester','MIT','https://missing.csail.mit.edu/',true,'F1–F3','Terminal, Git, depuración y herramientas que ninguna carrera enseña bien.'],
+ ['Cursos y videos','Zoomcamps (Data Engineering, ML, MLOps, LLM)','DataTalks.Club','https://datatalks.club/',true,'F3–F4','Cursos gratuitos por cohortes con proyecto final evaluado por pares. Muy prácticos.'],
+ ['Cursos y videos','DotCSV','Carlos Santana · YouTube (español)','https://www.youtube.com/@DotCSV',true,'Todo','Para seguir en español la actualidad de la IA y entender cada novedad sin ruido.'],
+ ['Práctica','DataLemur','Nick Singh','https://datalemur.com/',true,'F1+','SQL, estadística y ML con preguntas tipo entrevista de empresas reales. Tiene plan pago; el banco gratis alcanza para empezar.'],
+ ['Práctica','NeetCode 150 / LeetCode','neetcode.io','https://neetcode.io/',true,'F1+','Algoritmos y estructuras de datos ordenados por patrón, para entrevistas técnicas.'],
+ ['Práctica','Advent of Code','Eric Wastl · diciembre','https://adventofcode.com/',true,'F0+','Retos diarios de programación del 1 al 12 de diciembre (formato de 2025). Buen termómetro anual de tu lógica.'],
+ ['Práctica','Datos Abiertos Colombia y Bogotá','datos.gov.co · datosabiertos.bogota.gov.co','https://www.datos.gov.co/',true,'F0+','Miles de conjuntos de datos reales del Estado: contratación (SECOP), movilidad, salud, educación.'],
+ ['Juegos','The Farmer Was Replaced','Timon Herzog · Steam','https://store.steampowered.com/app/2060160/The_Farmer_Was_Replaced/',false,'F0','Automatizas una granja con un lenguaje casi idéntico a Python. Puedes editar el código en VS Code.'],
+ ['Juegos','Human Resource Machine / 7 Billion Humans','Tomorrow Corporation','https://tomorrowcorporation.com/',false,'F0–F1','Programación tipo ensamblador y luego paralelismo, en forma de puzles cortos.'],
+ ['Juegos','Turing Complete','LEVELHEAD · Steam','https://store.steampowered.com/app/1444480/Turing_Complete/',false,'F3','Construyes un computador desde compuertas lógicas. Para entender qué hay debajo del código.'],
+ ['Juegos','Baba Is You','Hempuli · Steam','https://store.steampowered.com/app/736260/Baba_Is_You/',false,'Todo','Puzles en los que cambias las reglas del juego. Puro razonamiento lógico.']
+];
+
+/* ---------- datos: casos ---------- */
+var CASES=[
+ ['Sector público','¿Dónde se concentra la contratación pública y qué contratos parecen atípicos?','SECOP en datos.gov.co (Colombia Compra Eficiente)','SQL, análisis exploratorio, detección de anomalías','F1','Tablero de entidades y modalidades con lista priorizada de contratos a revisar'],
+ ['Movilidad','¿En qué zonas y horas ocurren más siniestros viales en Bogotá?','Datos Abiertos Bogotá (siniestralidad)','Series de tiempo, análisis espacial, pipeline automatizado','F1 · F3','Mapa de riesgo que se actualiza solo y una recomendación operativa'],
+ ['Comercio','¿Cuánto inventario pedir para no quedarse sin producto ni sobrar?','Datasets de ventas de Kaggle o datos de un negocio local','Pronóstico de demanda, costo de faltantes contra sobrantes','F2','Pronóstico semanal con intervalo y regla de pedido'],
+ ['Finanzas','¿Qué clientes están por irse y a cuáles vale la pena retener?','Dataset público de churn bancario (Kaggle)','Clasificación, umbral por matriz de costos, SHAP','F2','Lista priorizada de retención con retorno esperado en pesos'],
+ ['Finanzas','¿A quién prestarle, y cómo explicarle a quien se le niega?','Home Credit Default Risk (Kaggle)','Gradient boosting, interpretabilidad, equidad','F2','Modelo con explicación por cliente y revisión de sesgos'],
+ ['Educación','¿Qué estudiantes tienen riesgo de desertar y qué factor se puede intervenir?','Datos de educación en datos.gov.co','Clasificación más inferencia causal básica','F2','Alerta temprana con factores accionables, no solo un puntaje'],
+ ['Producto','¿El rediseño de la página realmente subió las conversiones?','Datasets públicos de pruebas A/B (Kaggle)','Diseño de experimento, potencia, prueba de hipótesis','F1','Decisión go / no-go con su nivel de confianza'],
+ ['Salud','¿Cuándo se satura un servicio de urgencias y cuánta gente se necesita?','Datos abiertos de salud en datos.gov.co','Series de tiempo, teoría de colas básica','F1 · F2','Pronóstico de demanda por franja horaria'],
+ ['Servicio al cliente','¿Se pueden clasificar y responder las PQRS sin perder calidad?','Textos públicos o de una organización (anonimizados)','RAG, clasificación con LLM, evaluación sistemática','F4','Asistente con tablero de precisión, alucinaciones y costo'],
+ ['Datos internos','¿Puede un gerente preguntar a sus datos en español y recibir una respuesta correcta?','Base de datos de ejemplo o de un negocio aliado','Agente texto→SQL, evaluación con preguntas de referencia','F4','Demo desplegada y su informe de exactitud']
+];
+
+/* ---------- datos: retos de respaldo ---------- */
+var BANK=[
+ {cat:'Lógica',titulo:'La moneda pesada',enunciado:'Tienes 8 monedas idénticas en apariencia; una pesa un poco más. Con una balanza de dos platos, ¿cuál es el mínimo de pesadas que garantiza encontrarla? Describe la estrategia.',pistas:['No tienes que pesar mitades: hay tres resultados posibles en cada pesada.','Divide en tres grupos, no en dos.','Pesa 3 contra 3 y deja 2 afuera.'],solucion:'2 pesadas. Pesa 3 contra 3. Si un lado baja, la moneda está entre esas 3: pesa 1 contra 1 (si se equilibran, es la tercera). Si se equilibran, está entre las 2 restantes: pésalas entre sí.',conexion:'Es la idea de búsqueda que aprovecha todos los resultados posibles, la misma que hay detrás de los árboles de decisión.'},
+ {cat:'Probabilidad',titulo:'El positivo que asusta',enunciado:'Una prueba detecta una enfermedad el 99 % de las veces cuando está presente y da falso positivo el 5 % de las veces cuando no. La enfermedad afecta al 1 % de la población. Si alguien da positivo, ¿qué probabilidad hay de que esté enfermo?',pistas:['Piensa en 10.000 personas concretas.','¿Cuántos sanos dan positivo?','Compara 99 positivos verdaderos contra los falsos positivos.'],solucion:'Cerca de 17 %. En 10.000 personas: 100 enfermos → 99 positivos; 9.900 sanos → 495 falsos positivos. 99 / (99 + 495) ≈ 0,167.',conexion:'Es el teorema de Bayes, y la razón por la que la precisión de un modelo depende de la tasa base en datos desbalanceados.'},
+ {cat:'Estimación Fermi',titulo:'Tintos en Bogotá',enunciado:'Estima cuántos tintos se venden en Bogotá en un día laboral. Lo que importa es el razonamiento: escribe cada supuesto con su número.',pistas:['Empieza por la población y qué fracción toma café.','Separa café en casa del café comprado.','Haz una estimación baja y una alta y mira si el orden de magnitud se mantiene.'],solucion:'Una cadena razonable: ~8 millones de habitantes, ~60 % adultos que toman café, ~40 % de ellos compra al menos uno por fuera, ~1,5 por persona → unos 3 millones. Una respuesta entre 1 y 5 millones con supuestos claros es buena.',conexion:'Es lo que hace un analista antes de abrir los datos: saber qué orden de magnitud esperar para detectar errores.'},
+ {cat:'SQL',titulo:'Gasto fuera de lo normal',enunciado:'Tabla ventas(cliente_id, mes, monto) con un registro por cliente y mes. Escribe una consulta que liste los clientes cuyo gasto de un mes supera el doble de su promedio en todos los meses anteriores.',pistas:['Necesitas un promedio que solo mire hacia atrás.','Las funciones de ventana permiten definir el marco de filas.','AVG(monto) OVER (PARTITION BY cliente_id ORDER BY mes ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)'],solucion:'WITH h AS (\n  SELECT cliente_id, mes, monto,\n    AVG(monto) OVER (PARTITION BY cliente_id ORDER BY mes\n      ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prom_prev\n  FROM ventas)\nSELECT cliente_id, mes, monto, prom_prev\nFROM h\nWHERE prom_prev IS NOT NULL AND monto > 2 * prom_prev;',conexion:'Es una regla de detección de anomalías real, como las de fraude o alertas de consumo.'},
+ {cat:'Caso de negocio',titulo:'¿Fue el rediseño?',enunciado:'Las ventas en línea subieron 20 % el mes siguiente al rediseño de la web, y el gerente quiere atribuírselo. Antes de aceptar, ¿qué cinco preguntas harías y qué datos pedirías?',pistas:['¿Qué más cambió ese mes?','Separa tráfico de tasa de conversión.','¿Hay un grupo de comparación?'],solucion:'Buenas preguntas: estacionalidad (¿subió igual el año anterior?), campañas o descuentos simultáneos, ¿subió el tráfico o la conversión?, ¿qué pasó en canales que no vieron el rediseño (grupo de control)?, ¿el mes anterior fue atípicamente bajo (regresión a la media)? Lo ideal para la próxima vez es una prueba A/B.',conexion:'Separar correlación de causa es lo que más valor aporta un científico de datos en una reunión.'},
+ {cat:'Algoritmos',titulo:'Dos que suman',enunciado:'Dada una lista de n enteros y un objetivo k, decide si existen dos elementos distintos que sumen k. La solución obvia compara todos los pares, O(n²). Diseña una en O(n).',pistas:['Al recorrer, ¿qué número necesitarías haber visto antes?','Una estructura con búsqueda en tiempo constante ayuda.','Guarda en un conjunto los números vistos y busca k − x.'],solucion:'Recorre la lista; para cada x, si k − x está en el conjunto "vistos", responde sí; si no, agrega x. Una pasada, O(n) en tiempo y memoria.',conexion:'Cambiar memoria por tiempo con un diccionario es lo que hace un join por hash en una base de datos.'},
+ {cat:'Datos sospechosos',titulo:'La edad 999',enunciado:'Una columna de edades tiene media 34, mediana 29 y un máximo de 999. ¿Qué está pasando y qué harías antes de entrenar cualquier modelo?',pistas:['¿Qué significa que la media sea mayor que la mediana?','999 no es una edad.','¿Hay otros valores centinela (0, -1)?'],solucion:'Hay valores centinela (999 = "sin dato") que inflan la media y sesgan a la derecha. Hay que contarlos, convertirlos en faltantes, revisar si "faltar" tiene patrón (puede ser informativo) y decidir imputación o una variable indicadora. Luego recalcular las estadísticas.',conexion:'Revisar los datos antes de modelar evita la mayoría de los errores graves en producción.'}
+];
+var CATS=['Lógica','Probabilidad','Estimación Fermi','SQL','Algoritmos','Caso de negocio','Datos sospechosos'];
+
+/* ---------- cálculos ---------- */
+function phaseDone(p){ var all=p.items.length+2, d=0; p.items.forEach(function(it){ if(state.done[it[0]]) d++; }); if(state.done[p.id+'-case']) d++; if(state.done[p.id+'-check']) d++; return {d:d,all:all,f:d/all}; }
+function overall(){ var h=0; PHASES.forEach(function(p){ h+=p.hours*phaseDone(p).f; }); return h/TOTAL_H; }
+function curPhase(){ for(var i=0;i<PHASES.length;i++){ if(phaseDone(PHASES[i]).f<1) return i; } return PHASES.length-1; }
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function startDate(){ var m=/^(\d{4})-(\d{2})$/.exec(state.start||''); return m? new Date(+m[1],+m[2]-1,1) : new Date(2026,11,1); }
+function addWeeks(d,w){ return new Date(d.getTime()+w*7*864e5); }
+function fmt(d){ return MES[d.getMonth()]+' '+String(d.getFullYear()).slice(2); }
+function schedule(){ var h=state.hours||8, d=startDate(), acc=0, out=[]; PHASES.forEach(function(p){ var w=Math.ceil(p.hours/h); out.push({start:addWeeks(d,acc),weeks:w}); acc+=w; }); out.push({start:addWeeks(d,acc),weeks:0}); return {rows:out,weeks:acc}; }
+function monthsTotal(){ return Math.round(schedule().weeks/4.345); }
+
+/* ---------- guardado ---------- */
+function buildDoc(){
+  var css=document.getElementById('css').textContent;
+  var app=document.getElementById('app').textContent;
+  var st=JSON.stringify(state).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n'+HEAD+'<style id="css">'+css+'</style>\n</head>\n<body>\n<div id="root"></div>\n<script type="application/json" id="state">'+st+'<\/script>\n<script id="app">'+app+'<\/script>\n</body>\n</html>\n';
+}
+function setSave(msg,cls){ saveMsg=msg; saveCls=cls||''; var els=document.querySelectorAll('[data-save]'); for(var i=0;i<els.length;i++){ els[i].textContent=msg; els[i].className='save '+saveCls; } }
+function changed(){
+  state.ts=Date.now();
+  try{ localStorage.setItem('rutaDatosIA',JSON.stringify(state)); }catch(e){}
+  if(artifactNS){
+    setSave('Guardando…','');
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){
+      artifactNS.publish(buildDoc()).then(function(){ setSave('Progreso guardado','ok'); }).catch(function(e){
+        var c=e&&e.code;
+        if(c==='conflict'){ setSave('Otra vista guardó primero; recargando','warn'); }
+        else if(c==='not_granted'||c==='not_writer'){ setSave('Solo lectura: el progreso queda en este navegador','warn'); }
+        else { setSave('No se pudo guardar en la página; queda en este navegador','warn'); }
+      });
+    },2500);
+  } else {
+    setSave('Progreso guardado en este navegador','');
+  }
+}
+
+/* ---------- render: hero ---------- */
+function metroSVG(){
+  var sc=schedule(), xs=[22,86,150,214,278,342], y=42, s='';
+  s+='<svg viewBox="0 0 364 104" role="img" aria-label="Ruta de 5 fases con el avance de cada una">';
+  for(var i=0;i<5;i++){
+    var f=phaseDone(PHASES[i]).f, x1=xs[i], x2=xs[i+1];
+    s+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" style="stroke:var(--line)" stroke-width="8" stroke-linecap="round"/>';
+    if(f>0) s+='<line x1="'+x1+'" y1="'+y+'" x2="'+(x1+(x2-x1)*f).toFixed(1)+'" y2="'+y+'" style="stroke:var(--accent)" stroke-width="8" stroke-linecap="round"/>';
+  }
+  var cur=curPhase();
+  for(var j=0;j<6;j++){
+    var isMeta=j===5, done=!isMeta&&phaseDone(PHASES[j]).f>=1, isCur=!isMeta&&j===cur;
+    var fill=done?'var(--accent)':'var(--surface)';
+    var stroke=isCur?'var(--marker)':(done?'var(--accent)':'var(--ink)');
+    var lbl=isMeta?'Meta':PHASES[j].code;
+    s+='<g class="st" '+(isMeta?'':'tabindex="0" role="button" data-goto="'+PHASES[j].id+'" aria-label="Ir a '+esc(PHASES[j].code+' '+PHASES[j].name)+'"')+'>';
+    s+='<text x="'+xs[j]+'" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" style="fill:'+(isCur?'var(--accent)':'var(--ink)')+'">'+lbl+'</text>';
+    s+='<circle cx="'+xs[j]+'" cy="'+y+'" r="'+(isMeta?9:8)+'" style="fill:'+fill+';stroke:'+stroke+'" stroke-width="'+(isCur?4:3)+'"/>';
+    if(isMeta) s+='<circle cx="'+xs[j]+'" cy="'+y+'" r="3.5" style="fill:var(--ink)"/>';
+    s+='<text x="'+xs[j]+'" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" style="fill:var(--muted)">'+fmt(sc.rows[j].start)+'</text>';
+    if(!isMeta) s+='<text x="'+xs[j]+'" y="86" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" style="fill:var(--muted)">'+PHASES[j].hours+' h</text>';
+    s+='</g>';
+  }
+  s+='</svg>';
+  return s;
+}
+function heroHTML(){
+  var pct=Math.round(overall()*100), cur=PHASES[curPhase()];
+  return '<header class="hero"><div class="wrap">'+
+   '<div class="eyebrow">Plan personal · lógica → datos → IA</div>'+
+   '<h1>De la lógica al <span class="mk">modelo en producción</span></h1>'+
+   '<p class="lede">Una ruta de ciencia de datos con salida a AI engineering, armada sobre lo que piden hoy las vacantes. La lógica entrena todas las semanas; cada fase cierra con un caso de negocio real para el portafolio.</p>'+
+   '<div class="card metro" id="metro">'+metroSVG()+'</div>'+
+   '<div class="sumrow">'+
+    '<div class="sum"><b>'+pct+' %</b><span>avance total</span></div>'+
+    '<div class="sum"><b>'+cur.code+'</b><span>'+esc(cur.name)+'</span></div>'+
+    '<div class="sum"><b>'+monthsTotal()+' m</b><span>a '+(state.hours||8)+' h/semana</span></div>'+
+   '</div></div></header>';
+}
+
+/* ---------- render: vistas ---------- */
+var TABS=[['mercado','Mercado'],['ruta','Ruta'],['logica','Lógica'],['recursos','Recursos'],['casos','Casos reales']];
+function navHTML(){
+  var s='<nav class="tabs" aria-label="Secciones"><div class="wrap inner" role="tablist">';
+  TABS.forEach(function(t,i){ s+='<button role="tab" id="tab-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'"><span class="n">0'+(i+1)+'</span>'+t[1]+'</button>'; });
+  return s+'</div></nav>';
+}
+function bars(list,max,hiFn){
+  return '<div class="bars">'+list.map(function(r){ return '<div class="bar"><span>'+esc(r[0])+'</span><span class="tr"><span class="fl'+(hiFn&&hiFn(r)?' hi':'')+'" style="width:'+(r[1]/max*100)+'%"></span></span><span class="v">'+r[1]+' %</span></div>'; }).join('')+'</div>';
+}
+function viewMercado(){
+  var s='<section class="view" aria-labelledby="h-merc">';
+  s+='<div class="sechead"><span class="eyebrow">Análisis · noviembre 2026</span><h2 id="h-merc">Qué está pasando en el mercado</h2><p>Seis cifras que definen el plan. Vienen de proyecciones oficiales, encuestas a empresas y análisis de vacantes publicadas este año, sobre todo de EE. UU., que es el mercado mejor medido y el que contrata remoto desde Latinoamérica.</p></div>';
+  s+='<div class="tiles">'+TILES.map(function(t){ return '<div class="tile"><b>'+t[0]+'</b><p>'+esc(t[1])+'</p><span class="src">'+esc(t[2])+'</span></div>'; }).join('')+'</div>';
+  s+='<div class="grid2">';
+  s+='<div class="card stack"><h3>Qué piden las vacantes de data scientist</h3><p class="mono muted">% de 1.121 vacantes en EE. UU. · 365 Data Science, 2026</p>'+bars(SKILLS_DS,100,function(r){return r[0]==='Análisis estadístico';})+'<p class="note">"Análisis estadístico" aparece explícito solo en 18 %, pero el 55 % pide formación en estadística: se da por hecho. Además, las vacantes junior son las menos comunes y las que piden doctorado pasaron de 24 % a 35 %.</p></div>';
+  s+='<div class="card stack"><h3>Qué piden las vacantes de AI engineer</h3><p class="mono muted">Dos muestras distintas de 2026</p>'+
+    '<p class="mono muted">A · 3.449 vacantes, mayo 2026</p>'+bars(SKILLS_AI.filter(function(r){return r[2]==='a';}),100)+
+    '<p class="mono muted">B · 390 vacantes, 2026</p>'+bars(SKILLS_AI.filter(function(r){return r[2]==='b';}),100,function(r){return r[0]==='Evaluación de IA';})+
+    '<p class="note">La evaluación de sistemas de IA aparece más que el prompting. Es justo donde la estadística se vuelve ventaja.</p></div>';
+  s+='</div>';
+  s+='<div class="card"><h3 style="margin-bottom:8px">Lectura del mercado y qué hacer con ella</h3>'+INSIGHTS.map(function(x,i){ return '<div class="ins"><span class="k">0'+(i+1)+'</span><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p class="todo"><b>En el plan:</b> '+esc(x[2])+'</p></div></div>'; }).join('')+'</div>';
+  s+='<div class="grid2">';
+  s+='<div class="card stack"><h3>Colombia y trabajo remoto</h3><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.92rem">'+
+    '<li>Adecco ubica a analistas de datos, BI, data engineers y científicos de datos entre los perfiles clave de 2026 en Colombia.</li>'+
+    '<li>Las vacantes de científico de datos en Bogotá piden Python y SQL avanzados, 2 a 3 años de experiencia y, a menudo, especialización.</li>'+
+    '<li>MinTIC proyecta unas 200.000 vacantes en tecnología, analítica y transformación digital en cinco años.</li>'+
+    '<li>Empresas de EE. UU. contratan data scientists y ML engineers remotos en Latinoamérica, con inglés avanzado como requisito.</li>'+
+    '</ul><p class="note">Implicación: casos reales bien documentados reemplazan en parte la experiencia pedida, y el inglés multiplica las opciones.</p></div>';
+  s+='<div class="card stack"><h3>Hacia 2030: la apuesta del plan</h3><p style="font-size:.92rem">Esta es una lectura propia de las fuentes, no una predicción oficial. El WEF ubica a especialistas en big data y en IA y ML entre los empleos de mayor crecimiento hasta 2030, y LinkedIn reporta que se contrata cada vez más por habilidades que por títulos.</p>'+
+    '<p style="font-size:.92rem"><b>Perfil en T:</b> una base profunda en lógica, estadística y ML, que cambia lento; dos alas en ingeniería de datos e IA aplicada, que cambian rápido; y un diferencial en casos de negocio y comunicación.</p></div>';
+  s+='</div>';
+  s+='<div class="card stack"><h3>Mapa de habilidades</h3><div class="grid3">'+
+    skcol('var(--ink)','Base','Sin esto no pasas el filtro',['Python y SQL fluidos','Estadística e inferencia','ML clásico y validación','Git y código ordenado','Explicar un resultado a alguien no técnico'])+
+    skcol('var(--accent)','Diferenciador','Lo que te separa de la fila',['Experimentos A/B e inferencia causal','Ingeniería de datos: pipelines, Spark o dbt','Un proveedor cloud','Despliegue y monitoreo de modelos','Sentido de negocio: el costo de equivocarse'])+
+    skcol('var(--marker)','Emergente','Lo que más crece en vacantes',['Evaluación de sistemas de IA','RAG y bases vectoriales','Agentes y uso de herramientas','Trabajo productivo con asistentes de código','Costos, privacidad y seguridad en IA'])+
+    skcol('var(--good)','Habilidades blandas','Las que más valoran las empresas (WEF)',['Pensamiento analítico','Resiliencia, flexibilidad y agilidad','Liderazgo e influencia','Pensamiento creativo','Inglés profesional y aprendizaje continuo'])+
+   '</div></div>';
+  s+='<div class="card stack"><h3>Fuentes</h3><ol class="src-list">'+SOURCES.map(function(x){ return '<li><a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>'; }).join('')+'</ol></div>';
+  return s+'</section>';
+}
+function skcol(c,t,sub,list){ return '<div class="skcol"><h3><span class="dot" style="background:'+c+'"></span>'+t+'</h3><p class="mono muted" style="margin-bottom:6px">'+sub+'</p><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'; }
+
+function itemHTML(id,text,res){
+  var on=!!state.done[id];
+  return '<li class="it'+(on?' done':'')+'"><input type="checkbox" id="c-'+id+'" data-item="'+id+'"'+(on?' checked':'')+'><label for="c-'+id+'"><span>'+esc(text)+'</span>'+(res?'<span class="r">'+esc(res)+'</span>':'')+'</label></li>';
+}
+function viewRuta(){
+  var sc=schedule(), cur=curPhase(), h=state.hours||8;
+  var s='<section class="view" aria-labelledby="h-ruta">';
+  s+='<div class="sechead"><span class="eyebrow">Roadmap · 550 horas</span><h2 id="h-ruta">La ruta, fase por fase</h2><p>Marca lo que vayas terminando. Las fechas se recalculan con tus horas semanales; las horas de lógica ya están incluidas.</p></div>';
+  s+='<div class="card controls">'+
+    '<div class="ctl"><label for="hrs">Horas por semana: <output id="hrs-o">'+h+' h</output></label><input type="range" id="hrs" min="4" max="16" step="1" value="'+h+'"></div>'+
+    '<div class="ctl"><label for="start">Mes de inicio</label><input type="month" id="start" value="'+esc(state.start||'2026-12')+'"></div>'+
+    '<div class="ctl"><p class="mono">Meta estimada: <b>'+fmt(sc.rows[5].start)+'</b> · '+sc.weeks+' semanas</p><p class="save '+saveCls+'" data-save>'+esc(saveMsg||' ')+'</p></div>'+
+   '</div>';
+  // próximos pasos
+  var nxt=[]; PHASES.forEach(function(p){ p.items.forEach(function(it){ if(!state.done[it[0]]&&nxt.length<3) nxt.push(p.code+' · '+it[1]); }); });
+  if(nxt.length) s+='<div class="box"><div class="lab">Próximos pasos</div><ul class="next" style="margin:0;padding-left:18px;font-size:.92rem">'+nxt.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+  PHASES.forEach(function(p,i){
+    var pd=phaseDone(p), open=ui.open[p.id]!==undefined?ui.open[p.id]:(i===cur), r=sc.rows[i];
+    s+='<article class="phase'+(i===cur?' cur':'')+'" id="ph-'+p.id+'">';
+    s+='<button class="ph-h" data-toggle="'+p.id+'" aria-expanded="'+open+'" aria-controls="pb-'+p.id+'"><span class="code">'+p.code+'</span><span class="ph-t"><h3>'+esc(p.name)+'</h3><small>'+esc(p.tag)+' · '+fmt(r.start)+' · '+r.weeks+' sem · '+p.hours+' h</small></span><span class="ph-p">'+pd.d+'/'+pd.all+'</span></button>';
+    s+='<div class="pbar"><i style="width:'+(pd.f*100)+'%"></i></div>';
+    s+='<div class="ph-b" id="pb-'+p.id+'"'+(open?'':' hidden')+'>';
+    s+='<p class="goal">'+esc(p.goal)+'</p>';
+    s+='<ul class="items">'+p.items.map(function(it){return itemHTML(it[0],it[1],it[2]);}).join('')+'</ul>';
+    s+='<div class="box"><div class="lab">Caso real · portafolio</div><ul class="items">'+itemHTML(p.id+'-case',p.caseT,p.caseD)+'</ul></div>';
+    s+='<div class="box"><div class="lab">Simulacro de entrevista</div><ul class="items">'+itemHTML(p.id+'-check','Superar el simulacro de '+p.code,p.check)+'</ul></div>';
+    s+='</div></article>';
+  });
+  s+='<p class="note">Sobre certificados: los gratuitos de Kaggle Learn y del Agents Course de Hugging Face suman al CV. Si vas a pagar uno solo, que sea una certificación asociada del proveedor cloud que elijas en la F3.</p>';
+  return s+'</section>';
+}
+function viewLogica(){
+  var h=state.hours||8, lm=Math.max(60,Math.round(h*60*0.2/15)*15), cur=PHASES[curPhase()];
+  var s='<section class="view" aria-labelledby="h-log">';
+  s+='<div class="sechead"><span class="eyebrow">Gimnasio · todas las semanas</span><h2 id="h-log">Pensamiento lógico y analítico</h2><p>Es lo que la IA no te puede dar hecho. Cerca del 20 % de tu tiempo va aquí, en todas las fases.</p></div>';
+  s+='<div class="grid2">';
+  s+='<div class="card stack"><h3>Tu semana de lógica</h3><p class="mono muted">'+lm+' min de tus '+h+' h semanales</p><div class="week">'+
+    weekRow('Lun','Juego de programación (escalera de abajo)',Math.round(lm*0.35))+
+    weekRow('Mié','2 problemas de algoritmos sin IA',Math.round(lm*0.35))+
+    weekRow('Vie','1 reto de probabilidad o datos sospechosos',Math.round(lm*0.15))+
+    weekRow('Dom','1 estimación Fermi o caso de negocio',Math.round(lm*0.15))+
+   '</div></div>';
+  s+='<div class="card stack"><h3>Reglas del gimnasio</h3>'+
+    rule('20','Intenta solo durante 20 minutos antes de pedir una pista. El atasco es el entrenamiento.')+
+    rule('3','Explica tu solución en 3 frases. Si no puedes, todavía no la entiendes.')+
+    rule('IA','Usa la IA para revisar tu razonamiento o sugerir casos borde, nunca para escribir la primera solución.')+
+    rule('✓','Antes de dar por buena una respuesta, haz una comprobación de cordura: orden de magnitud, caso extremo, un ejemplo a mano.')+
+   '</div>';
+  s+='</div>';
+  s+='<div class="card stack chal" id="chal">'+chalHTML()+'</div>';
+  s+='<div class="card"><h3 style="margin-bottom:6px">Escalera de juegos</h3><div class="ladder">'+
+    rung('1','F0','The Farmer Was Replaced','Python casi real: bucles, funciones, listas, algoritmos de búsqueda y ordenamiento, todo con retroalimentación visual inmediata.')+
+    rung('2','F0–F1','Human Resource Machine','Programación con muy pocas instrucciones: obliga a pensar en registros, saltos y bucles.')+
+    rung('3','F1','7 Billion Humans','La secuela: muchos trabajadores a la vez. Introduce el pensamiento en paralelo.')+
+    rung('4','F3','Turing Complete','De compuertas lógicas a un computador funcional. Entiendes qué hace realmente el código.')+
+    rung('∞','Dic','Advent of Code','12 días de retos cada diciembre. Repítelo cada año para medir tu progreso.')+
+   '</div></div>';
+  s+='<div class="card stack"><h3>Tipos de razonamiento que vas a entrenar</h3><div class="grid3" style="font-size:.9rem">'+
+    ['Descomposición: partir un problema grande en piezas resolubles','Invariantes y casos borde: qué no cambia y dónde se rompe','Complejidad: por qué una solución escala y otra no','Probabilidad condicional y Bayes','Estimación de órdenes de magnitud','Causa contra correlación','Desconfiar de los datos: valores centinela, sesgos, fugas','Pensar en costos: qué pasa si me equivoco']
+    .map(function(x){return '<p style="border-left:3px solid var(--accent);padding-left:10px">'+esc(x)+'</p>';}).join('')+'</div></div>';
+  return s+'</section>';
+}
+function weekRow(d,t,m){ return '<span class="d">'+d+'</span><span>'+esc(t)+'</span><span class="m">'+m+' min</span>'; }
+function rule(k,t){ return '<div class="rule"><b>'+k+'</b><span>'+esc(t)+'</span></div>'; }
+function rung(l,ph,t,d){ return '<div class="rung"><div class="lv">'+l+'<small>'+ph+'</small></div><div><h3>'+esc(t)+'</h3><p style="font-size:.9rem">'+esc(d)+'</p></div></div>'; }
+
+function todayChal(){ var d=new Date(), n=Math.floor(d.getTime()/864e5); var c=BANK[n%BANK.length]; return c; }
+function chalHTML(){
+  var c=ui.chal||todayChal(), gen=!!ui.chal;
+  var s='<div class="row" style="justify-content:space-between"><h3>Reto del día</h3><span class="pill ph">'+esc(c.cat||'')+'</span></div>';
+  s+='<h3 style="font-size:1.3rem">'+esc(c.titulo)+'</h3><p class="q">'+esc(c.enunciado)+'</p>';
+  var hs=c.pistas||[];
+  for(var i=0;i<ui.showHints&&i<hs.length;i++) s+='<p class="reveal"><b>Pista '+(i+1)+':</b> '+esc(hs[i])+'</p>';
+  if(ui.showSol){ s+='<p class="reveal"><b>Solución:</b>\n'+esc(c.solucion)+'</p>'; if(c.conexion) s+='<p class="note">'+esc(c.conexion)+'</p>'; }
+  s+='<div class="row">';
+  if(ui.showHints<hs.length) s+='<button class="btn ghost" data-act="hint">Ver pista '+(ui.showHints+1)+'</button>';
+  if(!ui.showSol) s+='<button class="btn ghost" data-act="sol">Ver solución</button>';
+  s+='</div>';
+  if(sampleNS){
+    s+='<label for="ans" class="mono muted">Tu respuesta (opcional): Claude la revisa contra la solución</label><textarea id="ans" placeholder="Escribe tu razonamiento…"></textarea>';
+    s+='<div class="row"><button class="btn ghost" data-act="check">Revisar mi respuesta</button></div>';
+    if(ui.fb) s+='<p class="reveal">'+esc(ui.fb)+'</p>';
+    s+='<div class="row" style="border-top:1px solid var(--line);padding-top:12px"><select id="cat" aria-label="Categoría">'+CATS.map(function(x){return '<option'+(ui.lastCat===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select><select id="lvl" aria-label="Nivel"><option'+(ui.lastLvl==='Básico'?' selected':'')+'>Básico</option><option'+(ui.lastLvl!=='Básico'&&ui.lastLvl!=='Avanzado'?' selected':'')+'>Medio</option><option'+(ui.lastLvl==='Avanzado'?' selected':'')+'>Avanzado</option></select><button class="btn" data-act="gen">Generar reto nuevo</button></div>';
+  } else {
+    s+='<p class="mono muted">'+(gen?'':'Cambia cada día. ')+'Los retos generados a medida aparecen cuando la página se abre en Claude.</p>';
+  }
+  return s;
+}
+function viewRecursos(){
+  var cats=['todos','Libros','Cursos y videos','Práctica','Juegos'];
+  var s='<section class="view" aria-labelledby="h-res">';
+  s+='<div class="sechead"><span class="eyebrow">Curaduría · verificada nov 2026</span><h2 id="h-res">Recursos que sí valen la pena</h2><p>Regla de vigencia: los fundamentos (lógica, estadística, ML clásico) cambian lento, así que ahí un buen libro de hace años sirve. Las herramientas (LLMs, agentes, frameworks) cambian en meses: para eso, solo libros de 2025 en adelante, cursos que se actualizan y la documentación oficial.</p></div>';
+  s+='<div class="chips" role="group" aria-label="Filtrar recursos">'+cats.map(function(c){return '<button class="chip" data-resf="'+c+'" aria-pressed="'+(ui.resF===c)+'">'+(c==='todos'?'Todos':c)+'</button>';}).join('')+'</div>';
+  s+='<div class="grid2">'+RES.filter(function(r){return ui.resF==='todos'||r[0]===ui.resF;}).map(function(r){
+    return '<div class="card res"><div class="meta"><span class="pill">'+esc(r[0])+'</span><span class="pill '+(r[4]?'free':'pay')+'">'+(r[4]?'gratis':'pago')+'</span><span class="pill ph">'+esc(r[5])+'</span></div><h3><a href="'+r[3]+'" target="_blank" rel="noopener">'+esc(r[1])+'</a></h3><p class="mono muted">'+esc(r[2])+'</p><p>'+esc(r[6])+'</p></div>';
+  }).join('')+'</div>';
+  return s+'</section>';
+}
+function viewCasos(){
+  var secs=['todos']; CASES.forEach(function(c){ if(secs.indexOf(c[0])<0) secs.push(c[0]); });
+  var s='<section class="view" aria-labelledby="h-cas">';
+  s+='<div class="sechead"><span class="eyebrow">Portafolio · problemas de empresas reales</span><h2 id="h-cas">Banco de casos reales</h2><p>Cada caso empieza como lo plantearía un gerente, no como un ejercicio. Documenta siempre cuatro cosas: el problema de negocio, la decisión que habilita, el impacto estimado y las limitaciones.</p></div>';
+  s+='<div class="card feature stack"><span class="eyebrow">El caso que más pesa</span><h3 style="font-size:1.3rem">Un cliente real, aunque sea pequeño</h3><p style="font-size:.93rem">Ofrece un análisis gratuito a un negocio local, una fundación o una organización con la que ya trabajes. Un problema real con un testimonio vale más que tres datasets de Kaggle.</p>'+
+   '<ol style="margin:0;padding-left:20px;font-size:.92rem;display:flex;flex-direction:column;gap:4px"><li>Entrevista de 30 minutos: ¿qué decisión les cuesta tomar hoy?</li><li>Acuerdo escrito sobre los datos: qué usas, cómo los anonimizas y que nada se publica sin permiso (Ley 1581 de 2012).</li><li>Entrega en dos semanas: hallazgos, una recomendación y lo que no se puede concluir.</li><li>Pide un testimonio y publica el caso con los datos anonimizados.</li></ol></div>';
+  s+='<div class="chips" role="group" aria-label="Filtrar por sector">'+secs.map(function(c){return '<button class="chip" data-casef="'+c+'" aria-pressed="'+(ui.caseF===c)+'">'+(c==='todos'?'Todos':c)+'</button>';}).join('')+'</div>';
+  s+='<div class="grid2">'+CASES.filter(function(c){return ui.caseF==='todos'||c[0]===ui.caseF;}).map(function(c){
+    return '<div class="card case"><div class="meta row"><span class="pill">'+esc(c[0])+'</span><span class="pill ph">'+esc(c[4])+'</span></div><p class="q">'+esc(c[1])+'</p><dl><dt>Datos</dt><dd>'+esc(c[2])+'</dd><dt>Técnica</dt><dd>'+esc(c[3])+'</dd><dt>Entregable</dt><dd>'+esc(c[5])+'</dd></dl></div>';
+  }).join('')+'</div>';
+  return s+'</section>';
+}
+
+/* ---------- montaje ---------- */
+var root=document.getElementById('root');
+function render(){
+  var y=window.scrollY;
+  var v=ui.tab==='mercado'?viewMercado():ui.tab==='ruta'?viewRuta():ui.tab==='logica'?viewLogica():ui.tab==='recursos'?viewRecursos():viewCasos();
+  root.innerHTML=heroHTML()+navHTML()+'<main><div class="wrap">'+v+'</div></main><footer><div class="wrap">Plan elaborado en noviembre de 2026. Las cifras de mercado provienen de las fuentes citadas en la pestaña Mercado; revísalas cada seis meses.</div></footer>';
+  window.scrollTo(0,y);
+}
+function rerenderChal(){ var el=document.getElementById('chal'); if(el) el.innerHTML=chalHTML(); }
+function goTab(t,scrollTop){
+  ui.tab=t;
+  try{ if(location.hash!=='#'+t) history.replaceState(null,'','#'+t); }catch(e){}
+  render();
+  if(scrollTop){ var n=document.querySelector('nav.tabs'); if(n) window.scrollTo(0,n.offsetTop); }
+}
+function initialTab(){ var h=(location.hash||'').slice(1); for(var i=0;i<TABS.length;i++) if(TABS[i][0]===h) return h; return Object.keys(state.done).length?'ruta':'mercado'; }
+
+root.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab]'); if(t){ goTab(t.getAttribute('data-tab'),true); return; }
+  var g=e.target.closest('[data-goto]'); if(g){ var id=g.getAttribute('data-goto'); ui.open[id]=true; goTab('ruta',false); var el=document.getElementById('ph-'+id); if(el) el.scrollIntoView({block:'start'}); return; }
+  var tg=e.target.closest('[data-toggle]'); if(tg){ var pid=tg.getAttribute('data-toggle'); var b=document.getElementById('pb-'+pid); var o=b.hasAttribute('hidden'); ui.open[pid]=o; if(o) b.removeAttribute('hidden'); else b.setAttribute('hidden',''); tg.setAttribute('aria-expanded',String(o)); return; }
+  var rf=e.target.closest('[data-resf]'); if(rf){ ui.resF=rf.getAttribute('data-resf'); render(); return; }
+  var cf=e.target.closest('[data-casef]'); if(cf){ ui.caseF=cf.getAttribute('data-casef'); render(); return; }
+  var a=e.target.closest('[data-act]'); if(a){ act(a.getAttribute('data-act'),a); }
+});
+root.addEventListener('keydown',function(e){ var g=e.target.closest&&e.target.closest('[data-goto]'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); g.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+root.addEventListener('change',function(e){
+  var id=e.target.getAttribute('data-item');
+  if(id){ if(e.target.checked) state.done[id]=true; else delete state.done[id]; changed(); render(); return; }
+  if(e.target.id==='start'&&e.target.value){ state.start=e.target.value; changed(); render(); }
+  if(e.target.id==='hrs'){ state.hours=+e.target.value; changed(); render(); }
+});
+root.addEventListener('input',function(e){ if(e.target.id==='hrs'){ var o=document.getElementById('hrs-o'); if(o) o.textContent=e.target.value+' h'; } });
+
+function act(k,btn){
+  var c=ui.chal||todayChal();
+  if(k==='hint'){ ui.showHints++; rerenderChal(); return; }
+  if(k==='sol'){ ui.showSol=true; rerenderChal(); return; }
+  if(k==='gen'&&sampleNS){
+    var cat=document.getElementById('cat').value, lvl=document.getElementById('lvl').value, ph=PHASES[curPhase()];
+    ui.lastCat=cat; ui.lastLvl=lvl;
+    btn.disabled=true; btn.textContent='Generando…';
+    var prompt='Eres un entrenador de pensamiento lógico y analítico para un estudiante universitario que se forma como científico de datos con salida a AI engineering. Crea UN reto original en español.\nCategoría: '+cat+'.\nNivel: '+lvl+'.\nFase actual del estudiante: '+ph.code+' '+ph.name+' ('+ph.goal+').\nRequisitos: se resuelve en 10 a 25 minutos con papel o poco código; tiene una respuesta verificable o un criterio claro; se conecta con trabajo real de datos cuando sea natural; evita acertijos famosos; si es SQL, define el esquema de las tablas.\nResponde SOLO con JSON válido, sin texto adicional, con esta forma: {"titulo":string,"enunciado":string,"pistas":[string,string,string],"solucion":string,"conexion":string}. Las pistas van de sutil a casi la respuesta. "conexion" explica en una frase dónde aparece esto en el trabajo.';
+    var p=(typeof sampleNS.json==='function')?sampleNS.json(prompt,{modelTier:'default',cache:false}):sampleNS(prompt,{modelTier:'default',cache:false}).then(function(r){ var t=r.text, i=t.indexOf('{'), j=t.lastIndexOf('}'); return JSON.parse(t.slice(i,j+1)); });
+    p.then(function(v){
+      if(!v||!v.enunciado) throw {code:'bad'};
+      v.cat=cat+' · '+lvl; if(!Array.isArray(v.pistas)) v.pistas=[];
+      ui.chal=v; ui.showHints=0; ui.showSol=false; ui.fb=''; rerenderChal();
+    }).catch(function(e){
+      ui.fb=(e&&e.code==='rate_limited')?'Hay muchas solicitudes seguidas. Espera un minuto y vuelve a intentarlo.':(e&&e.code==='not_granted')?'Para generar retos, permite que la página consulte a Claude.':'No se pudo generar el reto. Intenta de nuevo.';
+      rerenderChal();
+    });
+    return;
+  }
+  if(k==='check'&&sampleNS){
+    var ans=(document.getElementById('ans')||{}).value||'';
+    if(!ans.trim()){ ui.fb='Escribe primero tu razonamiento.'; rerenderChal(); return; }
+    btn.disabled=true; btn.textContent='Revisando…';
+    var q='Revisa la respuesta de un estudiante a este reto. Responde en español, máximo 120 palabras, en texto plano: di si es correcta, qué razonó bien, qué debe corregir y termina con una pregunta para profundizar. No reescribas la solución completa.\n\nReto: '+c.enunciado+'\n\nSolución de referencia: '+c.solucion+'\n\nRespuesta del estudiante: '+ans;
+    sampleNS(q,{modelTier:'default',cache:false}).then(function(r){ ui.fb=r.text; rerenderChal(); }).catch(function(e){ ui.fb=(e&&e.code==='rate_limited')?'Espera un minuto y vuelve a intentarlo.':'No se pudo revisar ahora. Intenta de nuevo.'; rerenderChal(); });
+  }
+}
+
+function start(data){
+  if(data&&data.tab) ui.tab=data.tab; else ui.tab=initialTab();
+  if(data&&data.open) ui.open=data.open;
+  render();
+  window.addEventListener('hashchange',function(){ var h=location.hash.slice(1); if(h&&h!==ui.tab&&TABS.some(function(t){return t[0]===h;})) goTab(h,false); });
+  if(hot&&hot.snapshot) hot.snapshot(function(){ return {tab:ui.tab,open:ui.open}; });
+  var cl=window.claude;
+  if(cl&&cl.use){
+    cl.use('artifact').then(function(a){ artifactNS=a; if(a&&!saveMsg) setSave('El progreso se guarda en la página','ok'); }).catch(function(){});
+    cl.use('sample').then(function(s){ sampleNS=s; if(s&&ui.tab==='logica') rerenderChal(); }).catch(function(){});
+  }
+}
+if(hot&&hot.ready) hot.ready(start); else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
